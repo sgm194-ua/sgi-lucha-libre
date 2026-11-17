@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://blvo7yxw5bq1b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wddc5"]
+size = Vector3(16, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40n1s"]
+albedo_color = Color(0.3647059, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxalo"]
+size = Vector3(16, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wddc5"]
+size = Vector3(1, 6, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40n1s"]
+size = Vector3(18, 6, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oxalo"]
+
+[sub_resource type="Sky" id="Sky_40n1s"]
+sky_material = SubResource("ProceduralSkyMaterial_oxalo")
+
+[sub_resource type="Environment" id="Environment_wddc5"]
+background_mode = 2
+sky = SubResource("Sky_40n1s")
+
+[node name="Main" type="Node3D" unique_id=21598604]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=985726690]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1220784933]
+mesh = SubResource("BoxMesh_wddc5")
+surface_material_override/0 = SubResource("StandardMaterial3D_40n1s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=958117171]
+shape = SubResource("BoxShape3D_oxalo")
+
+[node name="Walls" type="Node3D" parent="." unique_id=408150583]
+
+[node name="WallLeft" type="StaticBody3D" parent="Walls" unique_id=2000579849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallLeft" unique_id=1051885968]
+shape = SubResource("BoxShape3D_wddc5")
+
+[node name="WallRight" type="StaticBody3D" parent="Walls" unique_id=57860179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallRight" unique_id=249995169]
+shape = SubResource("BoxShape3D_wddc5")
+
+[node name="WallBack" type="StaticBody3D" parent="Walls" unique_id=1348167543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallBack" unique_id=1389634903]
+shape = SubResource("BoxShape3D_40n1s")
+
+[node name="WallFront" type="StaticBody3D" parent="Walls" unique_id=1149098906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallFront" unique_id=1033367443]
+shape = SubResource("BoxShape3D_40n1s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=934188866]
+transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76604444, -0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1752101442]
+transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 4.5, 11.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=239484208]
+environment = SubResource("Environment_wddc5")
