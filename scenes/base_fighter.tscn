@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c4iijijaq23mu"]
+
+[ext_resource type="Script" uid="uid://bwsp0jbyw0b48" path="res://scripts/fighter.gd" id="1_c0pj1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8e8da"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2sijg"]
+size = Vector3(0.8, 2, 0.2)
+
+[node name="BaseFighter" type="CharacterBody3D" unique_id=295048672]
+collision_layer = 2
+collision_mask = 3
+axis_lock_linear_x = true
+script = ExtResource("1_c0pj1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1759462677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_8e8da")
+
+[node name="Model" type="Node3D" parent="." unique_id=1876086812]
+
+[node name="AttackHitbox" type="Area3D" parent="." unique_id=1838319568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.8)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackHitbox" unique_id=529072257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+shape = SubResource("BoxShape3D_2sijg")
+disabled = true

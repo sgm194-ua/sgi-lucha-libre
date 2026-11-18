@@ -1,0 +1,251 @@
+class_name Fighter
+extends CharacterBody3D
+
+@export var player_id: int = 1		# Esto puede valer 1 o 2
+@export var speed: float = 5.0
+@export var jump_velocity: float = 6.0
+@export var gravity: float = 20.0
+@export var max_health: int = 100
+
+# Tiempo que dura la mezcla de animaciones al cambiar de una a otra (en segundos)
+@export var animation_crossfade_time: float = 0.1
+
+@export_group("Ataques")	# Tiempos en segundos.
+# Ataque 1: rápido y flojo.
+@export var attack1_damage: int = 8
+@export var attack1_startup: float = 0.10
+@export var attack1_active: float = 0.15
+@export var attack1_recovery: float = 0.20
+# Ataque 2: lento y fuerte. 
+@export var attack2_damage: int = 14
+@export var attack2_startup: float = 0.20
+@export var attack2_active: float = 0.20
+@export var attack2_recovery: float = 0.35
+
+@export_group("Reacciones")
+@export var hit_stun_time: float = 0.35
+@export var knockback_force: float = 4.0
+@export_range(0.0, 1.0) var block_damage_multiplier: float = 0.2
+
+signal health_changed(player_id: int, current: int, maximum: int)
+signal died(player_id: int)				# main.gd deberá escuchar esto para mostrar el Game Over
+
+enum State { IDLE, WALK, JUMP, ATTACK, BLOCK, HIT, KO }
+
+var health: int
+var facing: int = 1		# -1 es mirar hacia -Z (izquierda), 1 es mirar hacia +Z (derecha)
+var state: State = State.IDLE
+
+var _state_time: float = 0.0
+var _attack: Dictionary = {}
+var _hit_targets: Array[Fighter] = []	# Puede pegar a varios a la vez??
+
+@onready var model: Node3D = $Model
+@onready var hitbox: Area3D = $AttackHitbox
+@onready var hitbox_shape: CollisionShape3D = $AttackHitbox/CollisionShape3D
+@onready var anim: AnimationPlayer = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+
+func _ready() -> void:
+	health = max_health
+	add_to_group("fighters")
+	axis_lock_linear_x = true	# Para el 2.5D (solo se mueve en el plano ZY (arriba/abajo/izq/dcha)
+	hitbox.body_entered.connect(_on_hitbox_body_entered)
+	_set_hitbox_active(false)
+	
+	# call_deferred se ejecuta después de las físicas etc.
+	health_changed.emit.call_deferred(player_id, health, max_health)
+
+func _physics_process(delta: float) -> void:
+	_apply_gravity(delta)
+	_handle_state(delta)
+	
+	move_and_slide()
+
+func _handle_state(delta: float) -> void:
+	match state:
+		State.KO:
+			velocity.x = move_toward(velocity.x, 0.0, speed * 4.0 * delta)
+		State.HIT:
+			_state_time -= delta
+			velocity.x = move_toward(velocity.x, 0.0, speed * 2.0 * delta)
+			if _state_time <= 0.0:
+				_change_state(State.IDLE)
+		State.ATTACK:
+			_update_attack(delta)
+			velocity.x = move_toward(velocity.x, 0.0, speed * 6.0 * delta)
+		_:
+			_face_rival()
+			_handle_actions()
+
+# Construye el nombre de la acción según el jugador: p1_left, p2_left, etc.
+# se usa directamente como _action("left"), etc.
+func _action(action_name: String) -> String:
+	return "p%d_%s" % [player_id, action_name]
+
+func _apply_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+
+func _handle_jump() -> void:
+	if is_on_floor() and Input.is_action_just_pressed(_action("up")):
+		velocity.y = jump_velocity
+
+func _handle_movement() -> int:
+	# Devuelve -1/+1 según si se ha pulsado izq o dcha
+	var dir: int = Input.get_axis(_action("left"), _action("right"))
+	velocity.z += dir * speed
+	
+	return dir
+
+func _handle_actions() -> void:
+	var on_floor := is_on_floor()
+	
+	# Cubrirse
+	if on_floor and Input.is_action_just_pressed(_action("down")):
+		velocity.z = 0.0
+		_change_state(State.BLOCK)
+		return
+	
+	# Ataques
+	if Input.is_action_just_pressed(_action("attack1")):
+		_start_attack(1)
+		return
+	if Input.is_action_just_pressed(_action("attack2")):
+		_start_attack(2)
+		return
+	
+	_handle_jump()
+	var dir: int = _handle_movement()
+	
+	if not on_floor:
+		_change_state(State.JUMP)
+	elif absf(dir) > 0.01:
+		# Solo cambia al estado de caminar si está en el suelo
+		# Si está en el aire puede moverse pero sigue en estado JUMP
+		_change_state(State.WALK)
+	else:
+		_change_state(State.IDLE)
+
+func _get_rival() -> Fighter:
+	for node in get_tree().get_nodes_in_group("fighters"):
+		if node != self and node is Fighter:
+			return node
+	return null
+
+func _face_rival() -> void:
+	var rival: Fighter = _get_rival()
+	if rival == null:
+		return
+	
+	var diff := rival.global_position.z - self.global_position.z
+	if absf(diff) < 0.05:
+		return
+	
+	# Se rota el nodo raíz para que AttackHitbox gire con el personaje
+	if diff > 0.0:
+		facing = 1
+		rotation.y = -PI / 2.0
+	else:
+		facing -1
+		rotation.y = PI / 2.0
+
+func _start_attack(type: int) -> void:
+	if type == 1:
+		_attack = {
+			"damage": attack1_damage,
+			"startup": attack1_startup,
+			"active": attack1_active,
+			"recovery": attack1_recovery,
+		}
+	else:
+		_attack = {
+			"damage": attack2_damage,
+			"startup": attack2_startup,
+			"active": attack2_active,
+			"recovery": attack2_recovery,
+		}
+	_hit_targets.clear()
+	_change_state(State.ATTACK, true)
+
+func _update_attack(delta: float) -> void:
+	_state_time += delta
+	var startup: float = _attack.startup
+	var active_end: float = startup + _attack.active
+	var total: float = active_end + _attack.recovery
+	
+	# El hitbox solo se activa durante los frames "active" del golpe
+	_set_hitbox_active(_state_time >= startup and _state_time < active_end)
+	
+	if _state_time >= total:
+		_set_hitbox_active(false)
+		_change_state(State.IDLE)
+
+func _set_hitbox_active(active: bool) -> void:
+	hitbox_shape.set_deferred("disabled", not active)
+
+func _on_hitbox_body_entered(body: Node3D) -> void:
+	if body == self or (not (body is Fighter)):
+		return		# No se pega a sí mismo xd
+	if body in _hit_targets:
+		return		# Para que cada golpe solo haga daño una vez por ataque
+	_hit_targets.append(body)
+	body.take_damage(_attack.damage, global_position)
+
+func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void:
+	if state == State.KO:
+		return
+	
+	if state == State.BLOCK:
+		# No se comprueba que amount no sea negativo pero no debería pasar
+		amount = int(ceil(amount * block_damage_multiplier))
+	
+	health = max(health - amount, 0)
+	health_changed.emit(player_id, health, max_health)
+	
+	if health == 0:
+		_ko()
+		return
+	
+	if state != State.BLOCK:
+		_set_hitbox_active(false)
+		
+		# push contiene el signo del knockback
+		var push := signf(global_position.z - attacker_position.z)
+		velocity.z = push * knockback_force
+		_change_state(State.HIT, true)
+		_state_time = hit_stun_time			# En el estado HIT cuenta hacia atrás
+
+func _ko() -> void:
+	_set_hitbox_active(false)
+	_change_state(State.KO, true)
+	died.emit(player_id)
+
+
+func _change_state(new_state: State, force: bool = false) -> void:
+	if new_state == state and not force:
+		return
+	state = new_state
+	_state_time = 0.0
+	match state:
+		State.IDLE: _play("idle")
+		State.WALK: _play("walk")
+		State.JUMP: _play("jump")
+		State.ATTACK: _play("attack")
+		State.BLOCK: _play("block")
+		State.HIT: _play("hit")
+		State.KO: _play("ko")
+
+func _play(anim_name: String) -> void:
+	if anim == null:
+		return
+	
+	# Animaciones de reserva por si una falta (jump o ko)
+	var fallback := {"jump": "idle", "ko": "hit"}
+	if not anim.has_animation(anim_name):
+		# Devuelve el fallback si no la encuentra, y si tampoco hay fallback devuelve "idle"
+		# MIRAR AQUÍ SI EL PERSONAJE NO SE MUEVE xd
+		anim_name = fallback.get(anim_name, "idle")
+		if not anim.has_animation(anim_name):
+			return	# Si sigue sin existir la animación, sale
+	
+	anim.play(anim_name, animation_crossfade_time)
