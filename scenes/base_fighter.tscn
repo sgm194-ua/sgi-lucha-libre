@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4iijijaq23mu"]
 
-[ext_resource type="Script" uid="uid://bwsp0jbyw0b48" path="res://scenes/base_fighter.gd" id="1_c0pj1"]
+[ext_resource type="Script" uid="uid://bwsp0jbyw0b48" path="res://scripts/fighter.gd" id="1_c0pj1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8e8da"]
 
