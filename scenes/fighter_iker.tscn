@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d3p0vpx1sfgk7"]
+
+[ext_resource type="PackedScene" uid="uid://c4iijijaq23mu" path="res://scenes/base_fighter.tscn" id="1_gbl24"]
+[ext_resource type="PackedScene" uid="uid://475md82o8tea" path="res://assets/iker/kirby_personaje.glb" id="2_geptm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sv78t"]
+
+[node name="BaseFighter" unique_id=295048672 instance=ExtResource("1_gbl24")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1759462677]
+shape = SubResource("CapsuleShape3D_sv78t")
+
+[node name="kirby_personaje" parent="Model" parent_id_path=PackedInt32Array(1876086812) index="0" unique_id=422820253 instance=ExtResource("2_geptm")]
+
+[node name="Skeleton3D" parent="Model/kirby_personaje/Cabeza_rig" parent_id_path=PackedInt32Array(422820253, 274467686) index="0" unique_id=130007153]
+bones/0/position = Vector3(1.6965488, 5.615354, -0.002853076)
+bones/0/rotation = Quaternion(0.8823159, 0.47065774, -1.3933173e-07, 1.6888684e-08)
+bones/1/rotation = Quaternion(7.3749725e-08, 5.5022557e-08, 0.062145747, 0.9980671)
+bones/2/rotation = Quaternion(8.4790297e-10, 1.7268394e-07, 0.07714543, 0.9970198)
+bones/3/position = Vector3(-1.7331272, 5.615354, -0.0028530755)
+bones/3/rotation = Quaternion(0.882315, -0.47065943, -8.4443535e-08, -3.3777418e-08)
+bones/4/rotation = Quaternion(4.15938e-08, 1.6249525e-07, -0.06214568, 0.9980671)
+bones/5/rotation = Quaternion(2.2490221e-08, -4.1732637e-08, -0.07714574, 0.9970198)
+bones/7/position = Vector3(0.6952351, 4.117803, -0.002853076)
+bones/7/rotation = Quaternion(0.99880064, 0.048961923, -3.0937187e-08, 4.4290935e-09)
+bones/8/rotation = Quaternion(6.750941e-08, -2.7443923e-08, 0.054790348, 0.9984979)
+bones/10/rotation = Quaternion(0.99880064, -0.048961908, -5.5492762e-08, 2.564213e-09)
+bones/11/rotation = Quaternion(6.575798e-08, 6.8756045e-09, -0.054790348, 0.9984979)
+bones/12/rotation = Quaternion(-0.67744076, -0.027779937, 0.15280084, 0.7189953)
+
+[editable path="Model/kirby_personaje"]
