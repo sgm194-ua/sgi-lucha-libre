@@ -91,11 +91,13 @@ func _handle_jump() -> void:
 		velocity.y = jump_velocity
 
 func _handle_movement() -> int:
-	# Devuelve -1/+1 según si se ha pulsado izq o dcha
-	var dir: int = Input.get_axis(_action("left"), _action("right"))
-	velocity.z += dir * speed
+	var dir: float = Input.get_axis(_action("left"), _action("right"))
+	if absf(dir) > 0.01:
+		velocity.z = dir * speed
+	else:
+		velocity.z = move_toward(velocity.z, 0.0, speed * 10.0 * get_physics_process_delta_time())
 	
-	return dir
+	return float(signf(dir))
 
 func _handle_actions() -> void:
 	var on_floor := is_on_floor()
