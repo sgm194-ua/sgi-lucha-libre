@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cb4qn2653387r"]
+
+[node name="HUD" type="CanvasLayer" unique_id=174125451]
+process_mode = 3
+
+[node name="UI" type="Control" parent="." unique_id=1529074849]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
