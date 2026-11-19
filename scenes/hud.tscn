@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cb4qn2653387r"]
 
+[ext_resource type="Script" uid="uid://dunuhfuqvcdti" path="res://scripts/hud.gd" id="1_ahhtf"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toqtt"]
 bg_color = Color(0.15686275, 0.20392157, 0.28235295, 1)
 corner_radius_top_left = 6
@@ -30,6 +32,7 @@ corner_radius_bottom_left = 6
 
 [node name="HUD" type="CanvasLayer" unique_id=174125451]
 process_mode = 3
+script = ExtResource("1_ahhtf")
 
 [node name="UI" type="Control" parent="." unique_id=1529074849]
 layout_mode = 3
