@@ -37,7 +37,7 @@ libraries/ = SubResource("AnimationLibrary_32pyr")
 [node name="sergio_personaje" parent="Model" parent_id_path=PackedInt32Array(1876086812) index="1" unique_id=1622700152 instance=ExtResource("2_b6gup")]
 transform = Transform3D(0.37306693, 0, -0.2516367, 0, 0.45, 0, 0.2516367, 0, 0.37306693, 0, 0.85, 0)
 
-[node name="Skeleton3D" parent="Model/sergio_personaje/Armadura_Robot" parent_id_path=PackedInt32Array(1622700152, 817182545) index="0" unique_id=1791011822]
+[node name="Skeleton3D" parent="Model/sergio_personaje/Armadura_Robot" parent_id_path=PackedInt32Array(1622700152, 1691290088) index="0" unique_id=643466916]
 bones/0/rotation = Quaternion(0, 0.2923717, 0, 0.9563048)
 bones/1/rotation = Quaternion(0.98664814, 0, -0.16286652, 0)
 bones/2/rotation = Quaternion(-0.0075205606, 0.06689521, -0.028245904, 0.9973318)
@@ -46,48 +46,48 @@ bones/4/rotation = Quaternion(0.24332379, 0, 0.96994513, 0)
 bones/5/rotation = Quaternion(0.004520806, 0.32985166, 0.028878223, 0.94358015)
 bones/6/rotation = Quaternion(-0.06670714, 0.15805647, 0.18826196, 0.9670191)
 bones/7/rotation = Quaternion(0.9306248, -0.016658252, 0.09906734, -0.35191718)
-bones/8/rotation = Quaternion(-0.30737528, 0.073509745, -0.13359058, 0.9392925)
-bones/9/rotation = Quaternion(-0.032530915, -0.15626419, 0.10302443, 0.9817888)
-bones/11/rotation = Quaternion(-0.30832645, 0.62706465, -0.13137218, 0.7031828)
-bones/12/rotation = Quaternion(0.08743851, -0.20280501, -0.066822045, 0.9730157)
+bones/8/rotation = Quaternion(-0.32296538, 0.06967311, -0.14247884, 0.93302673)
+bones/9/rotation = Quaternion(-0.028594311, -0.1673967, 0.1177608, 0.9784136)
+bones/11/rotation = Quaternion(-0.32367826, 0.6387041, -0.1408514, 0.6837034)
+bones/12/rotation = Quaternion(0.10657554, -0.1673964, -0.057678968, 0.97841364)
 
-[node name="Mano_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="0" unique_id=299203862]
+[node name="Mano_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="0" unique_id=1380662774]
 transform = Transform3D(0.25751072, 0.36869347, -0.89317024, 0.35664293, -0.89534384, -0.26676667, -0.8980497, -0.24984784, -0.36205247, -0.49854425, -0.46953797, -0.80192447)
 
-[node name="BrazoAbajo_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="1" unique_id=727476216]
+[node name="BrazoAbajo_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="1" unique_id=892848566]
 transform = Transform3D(0.7048274, 0.048444733, -0.7077225, 0.057347238, -0.99829096, -0.011221955, -0.707057, -0.032676414, -0.706401, -0.5276588, 0.13042003, -0.78228647)
 
-[node name="BrazoArriba_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="2" unique_id=1956927351]
+[node name="BrazoArriba_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="2" unique_id=1315165858]
 transform = Transform3D(0.6053408, 0, -0.79596627, 0, -0.99999976, 0, -0.79596645, 0, -0.60534054, -0.5276588, 0.78920376, -0.78228647)
 
-[node name="Mano_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="3" unique_id=254333084]
+[node name="Mano_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="3" unique_id=1154282326]
 transform = Transform3D(-0.9202755, 0.36906618, 0.12993518, -0.3894865, -0.8957706, -0.21423163, 0.037326366, -0.24776015, 0.9681022, 0.5567735, -0.46953833, 0.7626486)
 
-[node name="BrazoAbajo_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="4" unique_id=1776807164]
+[node name="BrazoAbajo_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="4" unique_id=956849016]
 transform = Transform3D(-0.914767, 0.048444755, 0.40106678, -0.057480227, -0.9982913, -0.010519575, 0.3998718, -0.032676376, 0.9159887, 0.52765894, 0.13041985, 0.7822866)
 
-[node name="BrazoArriba_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="5" unique_id=1322224210]
+[node name="BrazoArriba_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="5" unique_id=1879685756]
 transform = Transform3D(-0.46691784, 0, 0.88430077, 0, -1, 0, 0.8843008, 0, 0.46691784, 0.52765894, 0.78920376, 0.7822866)
 
-[node name="Pierna_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="6" unique_id=1292141726]
-transform = Transform3D(0.87147325, -0.09819036, -0.48051283, -0.103104845, -0.99453795, 0.016234666, -0.47948232, 0.035395242, -0.8768374, -0.14458449, -0.7827979, -0.4113859)
+[node name="Pierna_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="6" unique_id=1517658888]
+transform = Transform3D(0.8596234, -0.09862837, -0.5013179, -0.118686244, -0.99289817, -0.008173406, -0.49695146, 0.06652575, -0.8652245, -0.12310816, -0.782528, -0.39157158)
 
-[node name="Muslo_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="7" unique_id=1241670977]
-transform = Transform3D(0.97993875, 0.07403582, -0.18503669, 0.090109184, -0.9927126, 0.08001247, -0.17776439, -0.0950807, -0.97946906, -0.20083776, -0.028523088, -0.33914244)
+[node name="Muslo_I" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="7" unique_id=1098042775]
+transform = Transform3D(0.9769801, 0.10230115, -0.18720098, 0.1132853, -0.99235743, 0.048922002, -0.18076544, -0.06900278, -0.9811027, -0.20083776, -0.028523088, -0.33914244)
 
-[node name="Pierna_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="8" unique_id=497039405]
-transform = Transform3D(-0.9770607, -0.07950274, -0.19756392, 0.06243043, -0.99387413, 0.09119797, -0.20360386, 0.07677208, 0.9760385, 0.32460952, -0.7831529, 0.28969133)
+[node name="Pierna_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="8" unique_id=1054032116]
+transform = Transform3D(-0.94812536, -0.09862849, -0.30220956, 0.073458016, -0.9928985, 0.09357977, -0.3092928, 0.06652569, 0.948637, 0.31694177, -0.78252816, 0.2608292)
 
-[node name="Muslo_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="9" unique_id=1965934222]
-transform = Transform3D(-0.81520104, 0.112392515, -0.5681683, -0.07431346, -0.9931799, -0.08984226, -0.57439053, -0.031016856, 0.8179935, 0.23921236, -0.028523147, 0.3132583)
+[node name="Muslo_R" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="9" unique_id=21057583]
+transform = Transform3D(-0.7935848, 0.10230085, -0.5997981, -0.039590508, -0.99235773, -0.11687361, -0.6071702, -0.06900273, 0.79156995, 0.23921236, -0.028523147, 0.3132583)
 
-[node name="Cuello" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="10" unique_id=923492105]
+[node name="Cuello" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="10" unique_id=881570101]
 transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0, 1.228583, 0)
 
-[node name="Tronco" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="11" unique_id=551533900]
+[node name="Tronco" parent="Model/sergio_personaje/Armadura_Robot/Skeleton3D" index="11" unique_id=1659257614]
 transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Model/sergio_personaje" index="1" unique_id=110896009]
+[node name="AnimationPlayer" parent="Model/sergio_personaje" index="1" unique_id=1982319851]
 libraries/sergio = SubResource("AnimationLibrary_kjmbc")
 
 [node name="CollisionShape3D" parent="AttackHitbox" parent_id_path=PackedInt32Array(1838319568) index="0" unique_id=529072257]
