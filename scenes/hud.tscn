@@ -41,9 +41,9 @@ grow_vertical = 2
 
 [node name="HealthBarP1" type="ProgressBar" parent="UI" unique_id=1254614199]
 layout_mode = 0
-offset_left = 40.0
+offset_left = 20.0
 offset_top = 40.0
-offset_right = 440.0
+offset_right = 420.0
 offset_bottom = 70.0
 theme_override_styles/background = SubResource("StyleBoxFlat_toqtt")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ahhtf")
@@ -64,8 +64,9 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -400.0
+offset_left = -420.0
 offset_top = 40.0
+offset_right = -20.0
 offset_bottom = 70.0
 grow_horizontal = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_oo0fn")
@@ -83,3 +84,63 @@ offset_bottom = -4.0
 theme_override_font_sizes/font_size = 22
 text = "REY BOB-OMB"
 horizontal_alignment = 2
+
+[node name="GameOverPanel" type="Control" parent="UI" unique_id=1782973637]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkOverlay" type="ColorRect" parent="UI/GameOverPanel" unique_id=672794430]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/GameOverPanel" unique_id=2129960665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/GameOverPanel/CenterContainer" unique_id=1059578857]
+custom_minimum_size = Vector2(500, 240)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/GameOverPanel/CenterContainer/PanelContainer" unique_id=1097248326]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=795484550]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="KOLabel" type="Label" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=818595925]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.80784315, 0.32941177, 1)
+theme_override_font_sizes/font_size = 48
+text = "K.O.!"
+horizontal_alignment = 1
+
+[node name="WinnerLabel" type="Label" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1735431721]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "¡GANA JUGADOR 1!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2026416514]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Volver a pelear"
