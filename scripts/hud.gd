@@ -1,4 +1,4 @@
-
+class_name CombatHUD
 extends CanvasLayer
 
 # Señal que utilizaremos para solicitar el reinicio al controlador del juego.
