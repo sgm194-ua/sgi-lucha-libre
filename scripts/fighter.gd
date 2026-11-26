@@ -241,13 +241,34 @@ func _play(anim_name: String) -> void:
 	if anim == null:
 		return
 	
-	# Animaciones de reserva por si una falta (jump o ko)
+	# Animaciones de reserva por si alguna falta.
 	var fallback := {"jump": "idle", "ko": "hit"}
-	if not anim.has_animation(anim_name):
-		# Devuelve el fallback si no la encuentra, y si tampoco hay fallback devuelve "idle"
-		# MIRAR AQUÍ SI EL PERSONAJE NO SE MUEVE xd
-		anim_name = fallback.get(anim_name, "idle")
-		if not anim.has_animation(anim_name):
-			return	# Si sigue sin existir la animación, sale
 	
-	anim.play(anim_name, animation_crossfade_time)
+	# Buscar la animación ignorando mayúsculas y minúsculas.
+	var resolved_name := _resolve_animation(anim_name)
+	
+	# Si no existe, buscar la animación de reserva.
+	if resolved_name.is_empty():
+		resolved_name = _resolve_animation(
+			fallback.get(anim_name, "idle")
+		)
+	
+	# Si tampoco existe la alternativa, no reproducir nada.
+	if resolved_name.is_empty():
+		return
+	
+	anim.play(resolved_name, animation_crossfade_time)
+
+
+# Resuelve el nombre real de una animación.
+func _resolve_animation(anim_name: String) -> String:
+	# Priorizar una coincidencia exacta.
+	if anim.has_animation(anim_name):
+		return anim_name
+	
+	# Buscar ignorando mayúsculas y minúsculas.
+	for available_name in anim.get_animation_list():
+		if available_name.to_lower() == anim_name.to_lower():
+			return available_name
+	
+	return ""
