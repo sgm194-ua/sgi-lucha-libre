@@ -60,7 +60,7 @@ offset_top = -30.0
 offset_right = 400.0
 offset_bottom = -4.0
 theme_override_font_sizes/font_size = 22
-text = "KIRBY"
+text = "JUGADOR 1"
 
 [node name="HealthBarP2" type="ProgressBar" parent="UI" unique_id=1979286058]
 layout_mode = 1
@@ -85,7 +85,7 @@ offset_top = -30.0
 offset_right = 400.0
 offset_bottom = -4.0
 theme_override_font_sizes/font_size = 22
-text = "REY BOB-OMB"
+text = "JUGADOR 2"
 horizontal_alignment = 2
 
 [node name="GameOverPanel" type="Control" parent="UI" unique_id=1782973637]
