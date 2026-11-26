@@ -11,8 +11,9 @@
 shape = SubResource("CapsuleShape3D_sv78t")
 
 [node name="kirby_personaje" parent="Model" parent_id_path=PackedInt32Array(1876086812) index="0" unique_id=422820253 instance=ExtResource("2_geptm")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Model/kirby_personaje/Cabeza_rig" parent_id_path=PackedInt32Array(422820253, 274467686) index="0" unique_id=130007153]
+[node name="Skeleton3D" parent="Model/kirby_personaje/Cabeza_rig" parent_id_path=PackedInt32Array(422820253, 1139802175) index="0" unique_id=1434678755]
 bones/0/position = Vector3(1.6965488, 5.615354, -0.002853076)
 bones/0/rotation = Quaternion(0.8823159, 0.47065774, -1.3933173e-07, 1.6888684e-08)
 bones/1/rotation = Quaternion(7.3749725e-08, 5.5022557e-08, 0.062145747, 0.9980671)
