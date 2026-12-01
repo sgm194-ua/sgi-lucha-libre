@@ -1,34 +1,10 @@
 [gd_scene format=3 uid="uid://cb4qn2653387r"]
 
 [ext_resource type="Script" uid="uid://dunuhfuqvcdti" path="res://scripts/hud.gd" id="1_ahhtf"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toqtt"]
-bg_color = Color(0.15686275, 0.20392157, 0.28235295, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
-bg_color = Color(0.20784314, 0.83137256, 0.48235294, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
-bg_color = Color(0.15686275, 0.20392157, 0.28235295, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
-bg_color = Color(0.20784314, 0.83137256, 0.48235294, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[ext_resource type="Texture2D" uid="uid://dreyycygce81n" path="res://assets/ui/bar_shape_p1.png" id="2_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://cpiu4aif6hctw" path="res://assets/ui/bar_frame_p1.png" id="3_047uy"]
+[ext_resource type="Texture2D" uid="uid://de5kygi4d3oye" path="res://assets/ui/bar_shape_p2.png" id="4_5pdws"]
+[ext_resource type="Texture2D" uid="uid://70gqh4usyl6a" path="res://assets/ui/bar_frame_p2.png" id="5_hd3ao"]
 
 [node name="HUD" type="CanvasLayer" unique_id=174125451]
 process_mode = 3
@@ -42,27 +18,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HealthBarP1" type="ProgressBar" parent="UI" unique_id=1254614199]
+[node name="HealthBarP1" type="TextureProgressBar" parent="UI" unique_id=131832017]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 40.0
 offset_right = 420.0
 offset_bottom = 70.0
-theme_override_styles/background = SubResource("StyleBoxFlat_toqtt")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ahhtf")
-step = 1.0
 value = 100.0
-show_percentage = false
+texture_under = ExtResource("2_uo2fv")
+texture_over = ExtResource("3_047uy")
+texture_progress = ExtResource("2_uo2fv")
+tint_under = Color(0.1882353, 0.2, 0.21176471, 1)
+tint_progress = Color(0.2901961, 0.2901961, 0.7137255, 1)
 
 [node name="PlayerNameP1" type="Label" parent="UI/HealthBarP1" unique_id=1329195816]
 layout_mode = 0
-offset_top = -30.0
-offset_right = 400.0
-offset_bottom = -4.0
-theme_override_font_sizes/font_size = 22
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 414.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 24
 text = "JUGADOR 1"
 
-[node name="HealthBarP2" type="ProgressBar" parent="UI" unique_id=1979286058]
+[node name="HealthBarP2" type="TextureProgressBar" parent="UI" unique_id=988105339]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -72,18 +52,21 @@ offset_top = 40.0
 offset_right = -20.0
 offset_bottom = 70.0
 grow_horizontal = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_oo0fn")
-theme_override_styles/fill = SubResource("StyleBoxFlat_5ysmq")
-step = 1.0
 value = 65.0
 fill_mode = 1
-show_percentage = false
+texture_under = ExtResource("4_5pdws")
+texture_over = ExtResource("5_hd3ao")
+texture_progress = ExtResource("4_5pdws")
+tint_under = Color(0.1882353, 0.2, 0.21176471, 1)
+tint_progress = Color(0.2901961, 0.64705884, 0.28235295, 1)
 
 [node name="PlayerNameP2" type="Label" parent="UI/HealthBarP2" unique_id=861092501]
 layout_mode = 0
-offset_top = -30.0
-offset_right = 400.0
-offset_bottom = -4.0
+offset_left = -13.0
+offset_top = -1.0
+offset_right = 387.0
+offset_bottom = 30.0
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 22
 text = "JUGADOR 2"
 horizontal_alignment = 2
