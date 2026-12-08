@@ -4,7 +4,7 @@ enum Map { BUDAPEST, AULARIO_II }
 
 const MAP_PATHS: Dictionary[Map, String] = {
 	Map.BUDAPEST: "res://scenes/mapa_buda.tscn",
-	Map.AULARIO_II: "res://assets/escenario/UA_AularioII.glb",
+	Map.AULARIO_II: "res://scenes/mapa_aulario_ii.tscn",
 }
 
 const FIGHTER_PATHS: Dictionary[StringName, String] = {

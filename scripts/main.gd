@@ -34,7 +34,17 @@ func _mount_map() -> void:
 		return
 
 	var mount: Node3D = $BudapestMount if Global.selected_map == Global.Map.BUDAPEST else $AularioMount
-	mount.add_child(map_scene.instantiate())
+	var stage := map_scene.instantiate() as Node3D
+	mount.add_child(stage)
+
+	if Global.selected_map == Global.Map.AULARIO_II:
+		$Ground.free()
+		$Walls.free()
+		$Props.free()
+		var camera: Camera3D = $Camera3D
+		camera.global_position = stage.get_node("CameraPosition").global_position
+		camera.look_at(stage.get_node("CameraTarget").global_position, Vector3.UP)
+		camera.fov = 66.0
 
 
 func _spawn_fighter(selection: StringName, id: int, spawn: Marker3D) -> Fighter:

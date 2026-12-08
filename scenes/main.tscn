@@ -98,5 +98,3 @@ position = Vector3(8, -0.3, 0)
 scale = Vector3(0.16, 0.16, 0.16)
 
 [node name="AularioMount" type="Node3D" parent="."]
-position = Vector3(20, -0.3, 0)
-scale = Vector3(0.34, 0.34, 0.34)
