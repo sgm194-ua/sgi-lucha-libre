@@ -1,0 +1,66 @@
+extends Control
+
+@onready var player1_button: Button = %Player1
+@onready var player2_button: Button = %Player2
+@onready var roster: HFlowContainer = %Roster
+@onready var selection: Label = %Selection
+@onready var fight_button: Button = %Fight
+
+var current_player: int = 0
+var choices: Array[StringName] = [&"", &""]
+
+
+func _ready() -> void:
+	player1_button.pressed.connect(_edit_player.bind(0))
+	player2_button.pressed.connect(_edit_player.bind(1))
+	var first_slot: Button = %Sergio
+	first_slot.button_group.pressed.connect(_on_fighter_selected)
+	fight_button.pressed.connect(_start_match)
+	_update_menu()
+	first_slot.grab_focus()
+
+
+func _edit_player(player: int) -> void:
+	current_player = player
+	_update_menu()
+
+
+func _on_fighter_selected(slot: BaseButton) -> void:
+	choices[current_player] = slot.name
+	if current_player == 0 and choices[1] == &"":
+		current_player = 1
+	_update_menu()
+
+
+func _update_menu() -> void:
+	player1_button.text = _player_label(0)
+	player2_button.text = _player_label(1)
+	player1_button.set_pressed_no_signal(current_player == 0)
+	player2_button.set_pressed_no_signal(current_player == 1)
+
+	for slot: Button in roster.get_children():
+		slot.set_pressed_no_signal(slot.name == choices[current_player])
+
+	fight_button.disabled = choices.has(&"")
+	if fight_button.disabled:
+		selection.text = "Jugador %d, elige tu luchador" % (current_player + 1)
+	else:
+		selection.text = "Pulsa en un jugador para cambiar su elección"
+
+
+func _player_label(player: int) -> String:
+	var fighter := "Sin elegir" if choices[player] == &"" else String(choices[player])
+	return "Jugador %d\n%s" % [player + 1, fighter]
+
+
+func _start_match() -> void:
+	if fight_button.disabled:
+		return
+
+	Global.player1_fighter = choices[0]
+	Global.player2_fighter = choices[1]
+	fight_button.disabled = true
+	var result := get_tree().change_scene_to_file("res://scenes/main.tscn")
+	if result != OK:
+		fight_button.disabled = false
+		selection.text = "No se pudo cargar la arena"

@@ -10,6 +10,7 @@
 script = ExtResource("1_4ucgo")
 
 [node name="Main" parent="." unique_id=21598604 instance=ExtResource("1_0dnxb")]
+spawn_match_fighters = false
 
 [node name="Kirby" parent="." unique_id=295048672 instance=ExtResource("2_4ucgo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2)

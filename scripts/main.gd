@@ -1,6 +1,8 @@
 
 extends Node3D
 
+@export var spawn_match_fighters: bool = true
+
 @onready var hud: CombatHUD = $HUD
 
 var player1: Fighter
@@ -10,42 +12,27 @@ var combat_finished: bool = false
 
 
 func _ready() -> void:
-	# Conectar el botón de reinicio.
-	hud.restart_requested.connect(_on_restart_requested)
-
-	# Localizar los dos luchadores.
-	for node in get_tree().get_nodes_in_group("fighters"):
-		if node is Fighter:
-			if node.player_id == 1:
-				player1 = node
-			elif node.player_id == 2:
-				player2 = node
-
-	# Comprobar que existen ambos jugadores.
-	if player1 == null or player2 == null:
-		push_error("No se han encontrado los dos luchadores.")
+	if not spawn_match_fighters:
+		hud.hide()
 		return
 
-	# Conectar las señales de vida.
-	player1.health_changed.connect(hud.update_health)
-	player2.health_changed.connect(hud.update_health)
+	player1 = _spawn_fighter(Global.player1_fighter, 1, $SpawnLeft)
+	player2 = _spawn_fighter(Global.player2_fighter, 2, $SpawnRight)
+	hud.restart_requested.connect(_on_restart_requested)
 
-	# Conectar las señales de derrota.
-	player1.died.connect(_on_fighter_died)
-	player2.died.connect(_on_fighter_died)
+	for fighter: Fighter in [player1, player2]:
+		fighter.health_changed.connect(hud.update_health)
+		fighter.died.connect(_on_fighter_died)
+		hud.update_health(fighter.player_id, fighter.health, fighter.max_health)
 
-	# Inicializar el HUD con la vida real de los jugadores.
-	hud.update_health(
-		player1.player_id,
-		player1.health,
-		player1.max_health
-	)
 
-	hud.update_health(
-		player2.player_id,
-		player2.health,
-		player2.max_health
-	)
+func _spawn_fighter(selection: StringName, id: int, spawn: Marker3D) -> Fighter:
+	var fighter := Global.get_fighter_scene(selection).instantiate() as Fighter
+	fighter.name = "Player%d" % id
+	fighter.player_id = id
+	fighter.transform = spawn.transform
+	add_child(fighter)
+	return fighter
 
 
 # Gestionar la derrota de un luchador.

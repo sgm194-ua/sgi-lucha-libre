@@ -5,8 +5,8 @@ extends CanvasLayer
 signal restart_requested
 
 # Referencias a los elementos visuales.
-@onready var health_bar_p1: ProgressBar = $UI/HealthBarP1
-@onready var health_bar_p2: ProgressBar = $UI/HealthBarP2
+@onready var health_bar_p1: Range = $UI/HealthBarP1
+@onready var health_bar_p2: Range = $UI/HealthBarP2
 
 @onready var game_over_panel: Control = $UI/GameOverPanel
 @onready var winner_label: Label = $UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/WinnerLabel
@@ -30,7 +30,7 @@ func _ready() -> void:
 
 # Actualiza la barra de vida del jugador indicado.
 func update_health(player_id: int, current: int, maximum: int) -> void:
-	var bar: ProgressBar
+	var bar: Range
 
 	match player_id:
 		1:
