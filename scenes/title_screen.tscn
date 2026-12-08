@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bua6prfss8t8k"]
+
+[ext_resource type="Script" uid="uid://c6i2cjcio1p12" path="res://scripts/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" uid="uid://bdm6fs4y8hae8" path="res://assets/ui/title_fire.png" id="2_fire"]
+[ext_resource type="FontFile" uid="uid://beof58vbr8xfw" path="res://assets/ui/fonts/BOYCOTT_.ttf" id="3_boycott"]
+
+[sub_resource type="Theme" id="Theme_title"]
+default_font = ExtResource("3_boycott")
+Label/colors/font_outline_color = Color(0.055, 0.013, 0.005, 1)
+Label/constants/outline_size = 8
+
+[sub_resource type="Shader" id="Shader_fire"]
+code = "shader_type canvas_item;
+
+uniform float horizontal_tiles = 1.0;
+
+void fragment() {
+	float scroll = UV.x * horizontal_tiles + TIME * 0.125;
+	// Alternate mirrored tiles so both edges match as they scroll past.
+	float tile_x = 1.0 - abs(mod(scroll, 2.0) - 1.0);
+	vec4 fire = texture(TEXTURE, vec2(tile_x, mix(0.25, 0.85, UV.y)));
+	float edge_fade = smoothstep(0.0, 0.10, UV.y) * (1.0 - smoothstep(0.90, 1.0, UV.y));
+	COLOR = vec4(fire.rgb * 0.82, fire.a * edge_fade);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
+shader = SubResource("Shader_fire")
+shader_parameter/horizontal_tiles = 1.0
+
+[node name="TitleScreen" type="Control" unique_id=1073712471]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_title")
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1563415176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Fire" type="TextureRect" parent="." unique_id=1617435578]
+material = SubResource("ShaderMaterial_fire")
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.34
+anchor_right = 1.0
+anchor_bottom = 0.34
+offset_top = -150.32
+offset_bottom = 119.67999
+mouse_filter = 2
+texture = ExtResource("2_fire")
+expand_mode = 1
+
+[node name="Heading" type="VBoxContainer" parent="." unique_id=458683663]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.34
+anchor_right = 1.0
+anchor_bottom = 0.34
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Heading" unique_id=202396990]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_font_sizes/font_size = 116
+text = "UA Figther"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Heading" unique_id=1894216414]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.36, 1)
+theme_override_font_sizes/font_size = 38
+text = "Blender Edition"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="." unique_id=1861141532]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 0.91, 0.77, 1)
+theme_override_font_sizes/font_size = 26
+text = "press intro"
+horizontal_alignment = 1
+vertical_alignment = 1
