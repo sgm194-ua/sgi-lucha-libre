@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/escenario/Buda_Parlamento.glb" id="1_map"]
+[ext_resource type="Shader" path="res://assets/escenario/danubio.gdshader" id="2_water"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_danubio"]
+shader = ExtResource("2_water")
+
+[node name="MapaBuda" instance=ExtResource("1_map")]
+
+[node name="SurfaceArea w-1_006 Agua" parent="OSM2World scene" index="472"]
+surface_material_override/0 = SubResource("ShaderMaterial_danubio")
+
+[node name="SurfaceArea w-1_007 Agua" parent="OSM2World scene" index="473"]
+surface_material_override/0 = SubResource("ShaderMaterial_danubio")

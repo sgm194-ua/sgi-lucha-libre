@@ -1,6 +1,6 @@
 extends Control
 
-const SELECTOR_PATH := "res://scenes/menu_selector.tscn"
+const SELECTOR_PATH := "res://scenes/map_selector.tscn"
 
 @onready var fire: TextureRect = $Fire
 @onready var heading: VBoxContainer = $Heading

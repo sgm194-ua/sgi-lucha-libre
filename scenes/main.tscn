@@ -9,7 +9,7 @@
 size = Vector3(16, 0.5, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40n1s"]
-albedo_color = Color(0.3647059, 1, 1, 1)
+albedo_color = Color(0.31, 0.31, 0.29, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oxalo"]
 size = Vector3(16, 0.5, 10)
@@ -92,3 +92,11 @@ transform = Transform3D(0.0067486167, 0, -0.99997723, 0, 1, 0, 0.99997723, 0, 0.
 
 [node name="saco_boxeo" parent="Props" unique_id=216215223 instance=ExtResource("4_tbgi4")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.090022, 3.2735066, -2.6405396)
+
+[node name="BudapestMount" type="Node3D" parent="."]
+position = Vector3(8, -0.3, 0)
+scale = Vector3(0.16, 0.16, 0.16)
+
+[node name="AularioMount" type="Node3D" parent="."]
+position = Vector3(20, -0.3, 0)
+scale = Vector3(0.34, 0.34, 0.34)

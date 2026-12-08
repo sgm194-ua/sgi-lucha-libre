@@ -16,6 +16,7 @@ func _ready() -> void:
 	var first_slot: Button = %Sergio
 	first_slot.button_group.pressed.connect(_on_fighter_selected)
 	fight_button.pressed.connect(_start_match)
+	%BackToMaps.pressed.connect(_return_to_maps)
 	_update_menu()
 	first_slot.grab_focus()
 
@@ -64,3 +65,8 @@ func _start_match() -> void:
 	if result != OK:
 		fight_button.disabled = false
 		selection.text = "No se pudo cargar la arena"
+
+
+func _return_to_maps() -> void:
+	if get_tree().change_scene_to_file("res://scenes/map_selector.tscn") != OK:
+		selection.text = "No se pudo abrir el selector de mapas"

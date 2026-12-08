@@ -16,6 +16,7 @@ func _ready() -> void:
 		hud.hide()
 		return
 
+	_mount_map()
 	player1 = _spawn_fighter(Global.player1_fighter, 1, $SpawnLeft)
 	player2 = _spawn_fighter(Global.player2_fighter, 2, $SpawnRight)
 	hud.restart_requested.connect(_on_restart_requested)
@@ -24,6 +25,16 @@ func _ready() -> void:
 		fighter.health_changed.connect(hud.update_health)
 		fighter.died.connect(_on_fighter_died)
 		hud.update_health(fighter.player_id, fighter.health, fighter.max_health)
+
+
+func _mount_map() -> void:
+	var map_scene := Global.get_map_scene()
+	if map_scene == null:
+		push_error("No se pudo cargar el mapa seleccionado.")
+		return
+
+	var mount: Node3D = $BudapestMount if Global.selected_map == Global.Map.BUDAPEST else $AularioMount
+	mount.add_child(map_scene.instantiate())
 
 
 func _spawn_fighter(selection: StringName, id: int, spawn: Marker3D) -> Fighter:
