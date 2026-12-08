@@ -20,6 +20,7 @@ func _ready() -> void:
 	_mount_map()
 	player1 = _spawn_fighter(Global.player1_fighter, 1, $SpawnLeft)
 	player2 = _spawn_fighter(Global.player2_fighter, 2, $SpawnRight)
+	hud.set_fighter_names(Global.player1_fighter, Global.player2_fighter)
 	hud.restart_requested.connect(_on_restart_requested)
 
 	for fighter: Fighter in [player1, player2]:

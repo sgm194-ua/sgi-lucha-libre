@@ -8,6 +8,8 @@ extends Node3D
 
 
 func _ready() -> void:
+	hud.set_fighter_names("Iker", "Javi")
+
 	# Conectar cambios de vida al HUD.
 	player1.health_changed.connect(hud.update_health)
 	player2.health_changed.connect(hud.update_health)
