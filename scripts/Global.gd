@@ -3,7 +3,7 @@ extends Node
 enum Map { BUDAPEST, AULARIO_II }
 
 const MAP_PATHS: Dictionary[Map, String] = {
-	Map.BUDAPEST: "res://scenes/mapa_buda.tscn",
+	Map.BUDAPEST: "res://scenes/arena_budapest.tscn",
 	Map.AULARIO_II: "res://scenes/mapa_aulario_ii.tscn",
 }
 

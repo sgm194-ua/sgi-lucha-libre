@@ -201,11 +201,7 @@ func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void
 		# No se comprueba que amount no sea negativo pero no debería pasar
 		amount = int(ceil(amount * block_damage_multiplier))
 	
-	health = max(health - amount, 0)
-	health_changed.emit(player_id, health, max_health)
-	
-	if health == 0:
-		_ko()
+	if not _lose_health(amount):
 		return
 	
 	if state != State.BLOCK:
@@ -216,6 +212,23 @@ func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void
 		velocity.z = push * knockback_force
 		_change_state(State.HIT, true)
 		_state_time = hit_stun_time			# En el estado HIT cuenta hacia atrás
+
+func recover_from_water(landing: Vector3, damage: int) -> void:
+	global_position = landing
+	reset_physics_interpolation()
+	velocity = Vector3.ZERO
+	if _lose_health(damage):
+		_set_hitbox_active(false)
+		_change_state(State.IDLE, true)
+
+
+func _lose_health(amount: int) -> bool:
+	health = maxi(health - amount, 0)
+	health_changed.emit(player_id, health, max_health)
+	if health == 0:
+		_ko()
+	return health > 0
+
 
 func _ko() -> void:
 	_set_hitbox_active(false)

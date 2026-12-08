@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cs0frwtjv58i0"
-path="res://.godot/imported/Speed_Boat.glb-1d482f1c64f43885cffc758162476cae.scn"
+uid="uid://be4itohmvyvy4"
+path="res://.godot/imported/Fisher_Boat.fbx-adccb0ddc1ed3ae9a1a874d5e67a5c44.scn"
 
 [deps]
 
-source_file="res://GLB/Speed_Boat.glb"
-dest_files=["res://.godot/imported/Speed_Boat.glb-1d482f1c64f43885cffc758162476cae.scn"]
+source_file="res://assets/boats/FBX/Fisher_Boat.fbx"
+dest_files=["res://.godot/imported/Fisher_Boat.fbx-adccb0ddc1ed3ae9a1a874d5e67a5c44.scn"]
 
 [params]
 
@@ -32,7 +32,7 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=false
+animation/trimming=true
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
@@ -40,6 +40,7 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=2
-gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2

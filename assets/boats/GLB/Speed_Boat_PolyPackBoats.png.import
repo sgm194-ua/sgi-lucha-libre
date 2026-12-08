@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c771ph4xnaxyu"
-path.s3tc="res://.godot/imported/Fisher_Boat_PolyPackBoats.png-46485c807e0458846ccfb79d32ef0fff.s3tc.ctex"
+uid="uid://dussrvc18vxvg"
+path.s3tc="res://.godot/imported/Speed_Boat_PolyPackBoats.png-db2bbc71794fa3ba86472e0c944fde6b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://GLB/Fisher_Boat_PolyPackBoats.png"
-dest_files=["res://.godot/imported/Fisher_Boat_PolyPackBoats.png-46485c807e0458846ccfb79d32ef0fff.s3tc.ctex"]
+source_file="res://assets/boats/GLB/Speed_Boat_PolyPackBoats.png"
+dest_files=["res://.godot/imported/Speed_Boat_PolyPackBoats.png-db2bbc71794fa3ba86472e0c944fde6b.s3tc.ctex"]
 
 [params]
 

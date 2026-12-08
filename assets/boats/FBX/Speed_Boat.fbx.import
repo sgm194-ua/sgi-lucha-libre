@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ccjcm82bhwaa"
-path="res://.godot/imported/Speed_Boat.fbx-573c39ca178c0147c5df9787ba893955.scn"
+path="res://.godot/imported/Speed_Boat.fbx-9b2f5b7f9d1efd4b8226adcd0af57708.scn"
 
 [deps]
 
-source_file="res://FBX/Speed_Boat.fbx"
-dest_files=["res://.godot/imported/Speed_Boat.fbx-573c39ca178c0147c5df9787ba893955.scn"]
+source_file="res://assets/boats/FBX/Speed_Boat.fbx"
+dest_files=["res://.godot/imported/Speed_Boat.fbx-9b2f5b7f9d1efd4b8226adcd0af57708.scn"]
 
 [params]
 

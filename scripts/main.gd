@@ -9,6 +9,7 @@ var player1: Fighter
 var player2: Fighter
 
 var combat_finished: bool = false
+var fighter_scale: float = 1.0
 
 
 func _ready() -> void:
@@ -37,14 +38,21 @@ func _mount_map() -> void:
 	var stage := map_scene.instantiate() as Node3D
 	mount.add_child(stage)
 
-	if Global.selected_map == Global.Map.AULARIO_II:
-		$Ground.free()
-		$Walls.free()
-		$Props.free()
-		var camera: Camera3D = $Camera3D
-		camera.global_position = stage.get_node("CameraPosition").global_position
-		camera.look_at(stage.get_node("CameraTarget").global_position, Vector3.UP)
-		camera.fov = 66.0
+	$Ground.free()
+	$Walls.free()
+	$Props.free()
+
+	var camera: Camera3D = $Camera3D
+	camera.global_position = stage.get_node("CameraPosition").global_position
+	camera.look_at(stage.get_node("CameraTarget").global_position, Vector3.UP)
+	camera.fov = 66.0
+
+	if Global.selected_map == Global.Map.BUDAPEST:
+		camera.fov = 56.0
+		var boat_combat: Node3D = stage.get_node("BoatCombat")
+		fighter_scale = boat_combat.scale.x
+		$SpawnLeft.global_position = boat_combat.get_node("SpawnLeft").global_position
+		$SpawnRight.global_position = boat_combat.get_node("SpawnRight").global_position
 
 
 func _spawn_fighter(selection: StringName, id: int, spawn: Marker3D) -> Fighter:
@@ -52,6 +60,13 @@ func _spawn_fighter(selection: StringName, id: int, spawn: Marker3D) -> Fighter:
 	fighter.name = "Player%d" % id
 	fighter.player_id = id
 	fighter.transform = spawn.transform
+	if Global.selected_map == Global.Map.BUDAPEST:
+		# The cabin roofs are higher than a standard jump.
+		fighter.scale *= fighter_scale
+		fighter.speed *= fighter_scale
+		fighter.gravity *= fighter_scale
+		fighter.knockback_force *= fighter_scale
+		fighter.jump_velocity = maxf(fighter.jump_velocity, 9.0) * fighter_scale
 	add_child(fighter)
 	return fighter
 
