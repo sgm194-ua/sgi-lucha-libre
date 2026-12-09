@@ -1,6 +1,8 @@
 
 extends Node3D
 
+const MATCH_JUMP_VELOCITY := 9.0
+
 @export var spawn_match_fighters: bool = true
 
 @onready var hud: CombatHUD = $HUD
@@ -37,6 +39,8 @@ func _mount_map() -> void:
 
 	var mount: Node3D = $BudapestMount if Global.selected_map == Global.Map.BUDAPEST else $AularioMount
 	var stage := map_scene.instantiate() as Node3D
+	if stage.has_node("WorldEnvironment"):
+		$WorldEnvironment.free()
 	mount.add_child(stage)
 
 	$Ground.free()
@@ -62,12 +66,11 @@ func _spawn_fighter(selection: StringName, id: int, spawn: Marker3D) -> Fighter:
 	fighter.player_id = id
 	fighter.transform = spawn.transform
 	if Global.selected_map == Global.Map.BUDAPEST:
-		# The cabin roofs are higher than a standard jump.
 		fighter.scale *= fighter_scale
 		fighter.speed *= fighter_scale
 		fighter.gravity *= fighter_scale
 		fighter.knockback_force *= fighter_scale
-		fighter.jump_velocity = maxf(fighter.jump_velocity, 9.0) * fighter_scale
+	fighter.jump_velocity = maxf(fighter.jump_velocity, MATCH_JUMP_VELOCITY) * fighter_scale
 	add_child(fighter)
 	return fighter
 
