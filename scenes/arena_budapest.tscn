@@ -8,6 +8,21 @@
 
 [ext_resource type="Script" path="res://scripts/boat_recovery.gd" id="6_recovery"]
 
+[ext_resource type="Texture2D" path="res://assets/skyboxes/budapest_sunset.png" id="7_sunset"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_sunset"]
+panorama = ExtResource("7_sunset")
+
+[sub_resource type="Sky" id="Sky_sunset"]
+sky_material = SubResource("PanoramaSkyMaterial_sunset")
+
+[sub_resource type="Environment" id="Environment_sunset"]
+background_mode = 2
+sky = SubResource("Sky_sunset")
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.79, 0.87, 1)
+ambient_light_energy = 0.38
+
 [sub_resource type="BoxShape3D" id="Shape_water_reset"]
 size = Vector3(12, 4, 70)
 
@@ -21,6 +36,15 @@ points = PackedVector3Array(-1.131781, 0.491128, -3.786321, -1.131781, 0.491128,
 size = Vector3(0.406, 0.486, 1.24032)
 
 [node name="ArenaBudapest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sunset")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.4, -1.29, 0)
+light_color = Color(1, 0.76, 0.53, 1)
+light_energy = 0.98
+shadow_enabled = true
 
 [node name="City" parent="." instance=ExtResource("1_city")]
 position = Vector3(-5.4, -0.48, -0.7)

@@ -41,6 +41,8 @@ func _mount_map() -> void:
 	var stage := map_scene.instantiate() as Node3D
 	if stage.has_node("WorldEnvironment"):
 		$WorldEnvironment.free()
+	if stage.has_node("DirectionalLight3D"):
+		$DirectionalLight3D.free()
 	mount.add_child(stage)
 
 	$Ground.free()
