@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by6rop612efw2"
-path="res://.godot/imported/OZ-05__Normal.png-d1e6c8588aab99c2b30574a1f22b0490.ctex"
+uid="uid://cd5n0f076dnlc"
+path="res://.godot/imported/CaraBuena.png-0e90309f8d1c0b4a71282d4d7a35e6d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/samuel/OZ-05__Normal.png"
-dest_files=["res://.godot/imported/OZ-05__Normal.png-d1e6c8588aab99c2b30574a1f22b0490.ctex"]
+source_file="res://assets/israel/CaraBuena.png"
+dest_files=["res://.godot/imported/CaraBuena.png-0e90309f8d1c0b4a71282d4d7a35e6d4.ctex"]
 
 [params]
 

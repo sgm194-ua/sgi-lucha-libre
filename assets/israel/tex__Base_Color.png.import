@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mvj2uvdp54qc"
-path="res://.godot/imported/OZ-05__Metallic.png-4283ec4af16db95ac16280f2413d47a2.ctex"
+uid="uid://bx3yi083jx47p"
+path="res://.godot/imported/tex__Base_Color.png-380bbed0191623467f34f3f8d794524a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/samuel/OZ-05__Metallic.png"
-dest_files=["res://.godot/imported/OZ-05__Metallic.png-4283ec4af16db95ac16280f2413d47a2.ctex"]
+source_file="res://assets/israel/tex__Base_Color.png"
+dest_files=["res://.godot/imported/tex__Base_Color.png-380bbed0191623467f34f3f8d794524a.ctex"]
 
 [params]
 

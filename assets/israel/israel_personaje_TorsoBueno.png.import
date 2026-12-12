@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb4wblxcsij6d"
-path.s3tc="res://.godot/imported/Robot OZ-05_Guitarra_Guit_OZ-05__Base_Color.png-f36f00594479ebf4405bf1774c7b41e9.s3tc.ctex"
+uid="uid://fjeslxljgbrx"
+path.s3tc="res://.godot/imported/israel_personaje_TorsoBueno.png-588611fac08d346181ef21d5b0306bf1.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "850fc9dcea7cee2d9066b0918792a9c2"
+"md5": "481bfd16f908d9777bdf29faf855ff2b"
 }
 
 [deps]
 
-source_file="res://assets/samuel/Robot OZ-05_Guitarra_Guit_OZ-05__Base_Color.png"
-dest_files=["res://.godot/imported/Robot OZ-05_Guitarra_Guit_OZ-05__Base_Color.png-f36f00594479ebf4405bf1774c7b41e9.s3tc.ctex"]
+source_file="res://assets/israel/israel_personaje_TorsoBueno.png"
+dest_files=["res://.godot/imported/israel_personaje_TorsoBueno.png-588611fac08d346181ef21d5b0306bf1.s3tc.ctex"]
 
 [params]
 

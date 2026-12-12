@@ -11,6 +11,7 @@ const FIGHTER_PATHS: Dictionary[StringName, String] = {
 	&"Sergio": "res://scenes/fighter_sergio.tscn",
 	&"Iker": "res://scenes/fighter_iker.tscn",
 	&"Javi": "res://scenes/fighter_javier.tscn",
+	&"Israel": ("res://scenes/fighter_israel.tscn"),
 }
 
 var selected_map: Map = Map.BUDAPEST

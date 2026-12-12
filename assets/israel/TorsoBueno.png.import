@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjyy35er020s8"
-path="res://.godot/imported/OZ-05__Roughness.png-9601dfd2f28f0f70261cda2924a96964.ctex"
+uid="uid://30m5ke487rrb"
+path="res://.godot/imported/TorsoBueno.png-3480f135ee9fc4d84b9012c07459c4db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/samuel/OZ-05__Roughness.png"
-dest_files=["res://.godot/imported/OZ-05__Roughness.png-9601dfd2f28f0f70261cda2924a96964.ctex"]
+source_file="res://assets/israel/TorsoBueno.png"
+dest_files=["res://.godot/imported/TorsoBueno.png-3480f135ee9fc4d84b9012c07459c4db.ctex"]
 
 [params]
 
