@@ -1,6 +1,8 @@
 class_name Fighter
 extends CharacterBody3D
 
+const BACKWARD_WALK_STATE := &"walk_backward"
+
 @export var player_id: int = 1		# Esto puede valer 1 o 2
 @export var speed: float = 5.0
 @export var jump_velocity: float = 6.0
@@ -9,6 +11,7 @@ extends CharacterBody3D
 
 # Tiempo que dura la mezcla de animaciones al cambiar de una a otra (en segundos)
 @export var animation_crossfade_time: float = 0.1
+@export var reverse_walk_when_retreating: bool = false
 
 @export_group("Ataques")	# Tiempos en segundos.
 # Ataque 1: rápido y flojo.
@@ -49,6 +52,9 @@ var _hit_targets: Array[Fighter] = []	# Puede pegar a varios a la vez??
 @onready var hitbox_shape: CollisionShape3D = $AttackHitbox/CollisionShape3D
 @onready var anim: AnimationPlayer = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 var _playback: AnimationNodeStateMachinePlayback
+var _animation_tree: AnimationTree
+var _has_backward_walk: bool = false
+var _walking_backward: bool = false
 
 func _ready() -> void:
 	health = max_health
@@ -87,7 +93,7 @@ func _setup_animation_tree() -> void:
 	var names: Array[String] = []
 	
 	# Un estado por cada animación que exista
-	for wanted in ["idle", "walk", "jump", "attack", "block", "hit", "ko"]:
+	for wanted in ["idle", "walk", "jump", "attack", "attack2", "block", "hit", "ko"]:
 		var real := _resolve_animation(wanted)
 		if real.is_empty() or real in names:
 			continue
@@ -95,6 +101,13 @@ func _setup_animation_tree() -> void:
 		node.animation = real
 		machine.add_node(real, node)
 		names.append(real)
+		if wanted == "walk" and reverse_walk_when_retreating:
+			var backward := AnimationNodeAnimation.new()
+			backward.animation = real
+			backward.play_mode = AnimationNodeAnimation.PLAY_MODE_BACKWARD
+			machine.add_node(BACKWARD_WALK_STATE, backward)
+			names.append(String(BACKWARD_WALK_STATE))
+			_has_backward_walk = true
 	
 	# Transiciones con mezcla entre todos los estados
 	for a in names:
@@ -105,6 +118,7 @@ func _setup_animation_tree() -> void:
 				machine.add_transition(a, b, transition)
 	
 	var tree := AnimationTree.new()
+	_animation_tree = tree
 	tree.tree_root = machine
 	anim.get_parent().add_child(tree)
 	tree.anim_player = tree.get_path_to(anim)
@@ -205,7 +219,10 @@ func _handle_actions() -> void:
 	elif absf(dir) > 0.01:
 		# Solo cambia al estado de caminar si está en el suelo
 		# Si está en el aire puede moverse pero sigue en estado JUMP
-		_change_state(State.WALK)
+		var backward := _has_backward_walk and dir != facing
+		var changed_direction := _walking_backward != backward
+		_walking_backward = backward
+		_change_state(State.WALK, changed_direction)
 	else:
 		_change_state(State.IDLE)
 
@@ -235,6 +252,7 @@ func _face_rival() -> void:
 func _start_attack(type: int) -> void:
 	if type == 1:
 		_attack = {
+			"animation": "attack",
 			"damage": attack1_damage,
 			"startup": attack1_startup,
 			"active": attack1_active,
@@ -242,6 +260,7 @@ func _start_attack(type: int) -> void:
 		}
 	else:
 		_attack = {
+			"animation": "attack2",
 			"damage": attack2_damage,
 			"startup": attack2_startup,
 			"active": attack2_active,
@@ -315,6 +334,8 @@ func _lose_health(amount: int) -> bool:
 
 func _ko() -> void:
 	_set_hitbox_active(false)
+	if _animation_tree != null:
+		_animation_tree.process_mode = Node.PROCESS_MODE_ALWAYS
 	_change_state(State.KO, true)
 	died.emit(player_id)
 
@@ -326,9 +347,13 @@ func _change_state(new_state: State, force: bool = false) -> void:
 	_state_time = 0.0
 	match state:
 		State.IDLE: _play("idle")
-		State.WALK: _play("walk")
+		State.WALK:
+			if _walking_backward:
+				_playback.travel(BACKWARD_WALK_STATE)
+			else:
+				_play("walk")
 		State.JUMP: _play("jump")
-		State.ATTACK: _play("attack")
+		State.ATTACK: _play(_attack.get("animation", "attack"))
 		State.BLOCK: _play("block")
 		State.HIT: _play("hit")
 		State.KO: _play("ko")
@@ -338,7 +363,7 @@ func _play(anim_name: String) -> void:
 		return
 	
 	# Animaciones de reserva por si alguna falta.
-	var fallback := {"jump": "idle", "ko": "hit"}
+	var fallback := {"jump": "idle", "attack2": "attack", "ko": "hit"}
 	
 	# Buscar la animación ignorando mayúsculas y minúsculas.
 	var resolved_name := _resolve_animation(anim_name)

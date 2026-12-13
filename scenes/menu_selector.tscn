@@ -115,9 +115,9 @@ text = "Israel"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(158, 118)
 layout_mode = 2
-disabled = true
-text = "Samuel
-Próximamente"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_fighters")
+text = "Samuel"
 
 [node name="Selection" type="Label" parent="Margin/Center/Menu" unique_id=1560197287]
 unique_name_in_owner = true
