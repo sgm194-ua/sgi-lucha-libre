@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scripts/map_selector.gd" id="1_menu"]
 [ext_resource type="Theme" path="res://assets/ui/selector_theme.tres" id="2_theme"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/previews/budapest.webp" id="3_budapest"]
+[ext_resource type="Texture2D" path="res://assets/ui/previews/aulario_ii.webp" id="4_aulario"]
+
 [node name="MapSelector" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -48,17 +51,69 @@ alignment = 1
 
 [node name="Budapest" type="Button" parent="Margin/Center/Maps"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(230, 128)
+custom_minimum_size = Vector2(386, 274)
+layout_mode = 2
+accessibility_name = "Budapest"
+
+[node name="Content" type="VBoxContainer" parent="Margin/Center/Maps/Budapest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = -13.0
+offset_bottom = -13.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Name" type="Label" parent="Margin/Center/Maps/Budapest/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.98, 0.92, 0.8, 1)
 text = "Budapest"
+horizontal_alignment = 1
+
+[node name="Preview" type="TextureRect" parent="Margin/Center/Maps/Budapest/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("3_budapest")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="AularioII" type="Button" parent="Margin/Center/Maps"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(230, 128)
+custom_minimum_size = Vector2(386, 274)
+layout_mode = 2
+accessibility_name = "Aulario II"
+
+[node name="Content" type="VBoxContainer" parent="Margin/Center/Maps/AularioII"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = -13.0
+offset_bottom = -13.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Name" type="Label" parent="Margin/Center/Maps/AularioII/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.98, 0.92, 0.8, 1)
 text = "Aulario II"
+horizontal_alignment = 1
+
+[node name="Preview" type="TextureRect" parent="Margin/Center/Maps/AularioII/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("4_aulario")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Feedback" type="Label" parent="Margin/Center"]
 unique_name_in_owner = true

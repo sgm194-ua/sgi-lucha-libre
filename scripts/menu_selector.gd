@@ -5,6 +5,7 @@ extends Control
 @onready var roster: HFlowContainer = %Roster
 @onready var selection: Label = %Selection
 @onready var fight_button: Button = %Fight
+@onready var previews: Array[PanelContainer] = [%PreviewP1, %PreviewP2]
 
 var current_player: int = 0
 var choices: Array[StringName] = [&"", &""]
@@ -15,6 +16,11 @@ func _ready() -> void:
 	player2_button.pressed.connect(_edit_player.bind(1))
 	var first_slot: Button = %Sergio
 	first_slot.button_group.pressed.connect(_on_fighter_selected)
+	for slot: Button in roster.get_children():
+		slot.mouse_entered.connect(_preview_slot.bind(slot))
+		slot.focus_entered.connect(_preview_slot.bind(slot))
+		slot.mouse_exited.connect(_restore_previews)
+		slot.focus_exited.connect(_restore_previews)
 	fight_button.pressed.connect(_start_match)
 	%BackToMaps.pressed.connect(_return_to_maps)
 	_update_menu()
@@ -33,7 +39,18 @@ func _on_fighter_selected(slot: BaseButton) -> void:
 	_update_menu()
 
 
+func _preview_slot(slot: Button) -> void:
+	if not slot.disabled and choices[current_player].is_empty():
+		previews[current_player].show_fighter(slot.name)
+
+
+func _restore_previews() -> void:
+	for player in range(previews.size()):
+		previews[player].show_fighter(choices[player])
+
+
 func _update_menu() -> void:
+	_restore_previews()
 	player1_button.text = _player_label(0)
 	player2_button.text = _player_label(1)
 	player1_button.set_pressed_no_signal(current_player == 0)
