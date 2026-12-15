@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/escenario/UA_AularioII.glb" id="1_campus"]
+
+[ext_resource type="ArrayMesh" path="res://assets/escenario/aulario_bancos.res" id="2_benches"]
+[ext_resource type="ArrayMesh" path="res://assets/escenario/aulario_caminos.res" id="3_paths"]
+
+[ext_resource type="Texture2D" path="res://assets/skyboxes/another_planet.png" id="4_sky"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_AnotherPlanet"]
+panorama = ExtResource("4_sky")
+
+[sub_resource type="Sky" id="Sky_AnotherPlanet"]
+sky_material = SubResource("PanoramaSkyMaterial_AnotherPlanet")
+
+[sub_resource type="Environment" id="Environment_AnotherPlanet"]
+background_mode = 2
+sky = SubResource("Sky_AnotherPlanet")
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.88, 1, 1)
+ambient_light_energy = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Material_concrete"]
+albedo_color = Color(0.73, 0.71, 0.65, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Material_paths"]
+albedo_color = Color(0.59, 0.57, 0.52, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_deck"]
+albedo_color = Color(0.27, 0.22, 0.20, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_deck"]
+material = SubResource("Material_deck")
+size = Vector3(4.9, 0.14, 10.02)
+
+[sub_resource type="BoxShape3D" id="Shape_deck"]
+size = Vector3(4.9, 0.14, 10.02)
+
+[sub_resource type="BoxShape3D" id="Shape_end_limit"]
+size = Vector3(4.9, 6, 0.28)
+
+[node name="MapaAularioII" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_AnotherPlanet")
+
+[node name="Campus" parent="." instance=ExtResource("1_campus")]
+position = Vector3(3.349401, -2.29, -0.830258)
+rotation = Vector3(0, -0.295567, 0)
+scale = Vector3(0.48, 0.48, 0.48)
+
+[node name="CombatDeck" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.18, 0)
+
+[node name="DeckMesh" type="MeshInstance3D" parent="CombatDeck"]
+mesh = SubResource("Mesh_deck")
+
+[node name="DeckCollision" type="CollisionShape3D" parent="CombatDeck"]
+shape = SubResource("Shape_deck")
+
+[node name="EndLimits" type="StaticBody3D" parent="."]
+
+[node name="Left" type="CollisionShape3D" parent="EndLimits"]
+position = Vector3(0, 3.25, -5.15)
+shape = SubResource("Shape_end_limit")
+
+[node name="Right" type="CollisionShape3D" parent="EndLimits"]
+position = Vector3(0, 3.25, 5.15)
+shape = SubResource("Shape_end_limit")
+
+[node name="CameraPosition" type="Marker3D" parent="."]
+position = Vector3(-7.4, 3.05, 0)
+
+[node name="CameraTarget" type="Marker3D" parent="."]
+position = Vector3(0, 1.75, 0)
+
+[node name="SemicircleTerraces" type="Node3D" parent="."]
+position = Vector3(3.1, -2.265, -0.9)
+
+[node name="ConcreteBenches" type="MeshInstance3D" parent="SemicircleTerraces"]
+mesh = ExtResource("2_benches")
+material_override = SubResource("Material_concrete")
+
+[node name="RadialPaths" type="MeshInstance3D" parent="SemicircleTerraces"]
+mesh = ExtResource("3_paths")
+material_override = SubResource("Material_paths")
+cast_shadow = 0

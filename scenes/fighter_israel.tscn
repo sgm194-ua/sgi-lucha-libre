@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dcptgf6p8uirk"]
+
+[ext_resource type="PackedScene" uid="uid://c4iijijaq23mu" path="res://scenes/base_fighter.tscn" id="1_bfnal"]
+[ext_resource type="PackedScene" uid="uid://cwj4avt7cyo5w" path="res://assets/israel/israel_personaje.glb" id="2_by2y2"]
+
+[node name="BaseFighter" unique_id=295048672 instance=ExtResource("1_bfnal")]
+
+[node name="israel_personaje" parent="Model" parent_id_path=PackedInt32Array(1876086812) index="0" unique_id=1300849174 instance=ExtResource("2_by2y2")]
+transform = Transform3D(0.0009022397, 0, -0.19161914, 0, 0.19162126, 0, 0.19161914, 0, 0.0009022397, 0, 0, 0)

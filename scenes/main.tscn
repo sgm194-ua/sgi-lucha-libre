@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blvo7yxw5bq1b"]
 
-[ext_resource type="PackedScene" uid="uid://xnn7jplipd1g" path="res://scenes/fighter_sergio.tscn" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://bmogxgk6uwl82" path="res://scenes/fighter_javier.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cb4qn2653387r" path="res://scenes/hud.tscn" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://bcx5a44lxgsmw" path="res://scripts/main.gd" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://5ho7vd1bulxt" path="res://assets/escenario/campana.glb" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bdy51wreg7nle" path="res://assets/escenario/saco_boxeo.glb" id="4_tbgi4"]
 
@@ -9,7 +9,7 @@
 size = Vector3(16, 0.5, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40n1s"]
-albedo_color = Color(0.3647059, 1, 1, 1)
+albedo_color = Color(0.31, 0.31, 0.29, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oxalo"]
 size = Vector3(16, 0.5, 10)
@@ -30,6 +30,9 @@ background_mode = 2
 sky = SubResource("Sky_40n1s")
 
 [node name="Main" type="Node3D" unique_id=21598604]
+script = ExtResource("1_tefeu")
+
+[node name="HUD" parent="." unique_id=174125451 instance=ExtResource("1_tbgi4")]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=985726690]
 
@@ -76,12 +79,11 @@ transform = Transform3D(-4.371139e-08, 0.17364816, -0.98480767, 0, 0.98480767, 0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=239484208]
 environment = SubResource("Environment_wddc5")
 
-[node name="FighterSergio" parent="." unique_id=295048672 instance=ExtResource("1_0wfyh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 2)
+[node name="SpawnLeft" type="Marker3D" parent="."]
+position = Vector3(0, 0.235, -2)
 
-[node name="BaseFighter" parent="." unique_id=1454766964 instance=ExtResource("2_sugp2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, -2)
-player_id = 2
+[node name="SpawnRight" type="Marker3D" parent="."]
+position = Vector3(0, 0.235, 2)
 
 [node name="Props" type="Node3D" parent="." unique_id=828884451]
 
@@ -90,3 +92,7 @@ transform = Transform3D(0.0067486167, 0, -0.99997723, 0, 1, 0, 0.99997723, 0, 0.
 
 [node name="saco_boxeo" parent="Props" unique_id=216215223 instance=ExtResource("4_tbgi4")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.090022, 3.2735066, -2.6405396)
+
+[node name="BudapestMount" type="Node3D" parent="."]
+
+[node name="AularioMount" type="Node3D" parent="."]

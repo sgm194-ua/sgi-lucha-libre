@@ -1,3 +1,22 @@
 [gd_scene format=3 uid="uid://vewwjn3m8oio"]
 
-[node name="Node3D" type="Node3D" unique_id=900570968]
+[ext_resource type="PackedScene" uid="uid://blvo7yxw5bq1b" path="res://scenes/main.tscn" id="1_0dnxb"]
+[ext_resource type="Script" uid="uid://cqi5mfyaaowr" path="res://scripts/combat_test.gd" id="1_4ucgo"]
+[ext_resource type="PackedScene" uid="uid://d3p0vpx1sfgk7" path="res://scenes/fighter_iker.tscn" id="2_4ucgo"]
+[ext_resource type="PackedScene" uid="uid://bmogxgk6uwl82" path="res://scenes/fighter_javier.tscn" id="3_03njg"]
+[ext_resource type="PackedScene" uid="uid://cb4qn2653387r" path="res://scenes/hud.tscn" id="4_i6xtb"]
+
+[node name="TestFighters" type="Node3D" unique_id=900570968]
+script = ExtResource("1_4ucgo")
+
+[node name="Main" parent="." unique_id=21598604 instance=ExtResource("1_0dnxb")]
+spawn_match_fighters = false
+
+[node name="Kirby" parent="." unique_id=295048672 instance=ExtResource("2_4ucgo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2)
+
+[node name="ReyBobOmb" parent="." unique_id=633946893 instance=ExtResource("3_03njg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2)
+player_id = 2
+
+[node name="HUD" parent="." unique_id=174125451 instance=ExtResource("4_i6xtb")]

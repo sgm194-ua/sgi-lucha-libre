@@ -1,6 +1,8 @@
 class_name Fighter
 extends CharacterBody3D
 
+const BACKWARD_WALK_STATE := &"walk_backward"
+
 @export var player_id: int = 1		# Esto puede valer 1 o 2
 @export var speed: float = 5.0
 @export var jump_velocity: float = 6.0
@@ -9,6 +11,7 @@ extends CharacterBody3D
 
 # Tiempo que dura la mezcla de animaciones al cambiar de una a otra (en segundos)
 @export var animation_crossfade_time: float = 0.1
+@export var reverse_walk_when_retreating: bool = false
 
 @export_group("Ataques")	# Tiempos en segundos.
 # Ataque 1: rápido y flojo.
@@ -21,11 +24,15 @@ extends CharacterBody3D
 @export var attack2_startup: float = 0.20
 @export var attack2_active: float = 0.20
 @export var attack2_recovery: float = 0.35
+@export var attack_reach: float = 1	# Alcance del golpe
+@export var attack_height: float = 0.5	# Grosor vertical de la caja
+@export var attack_offset_y: float = 0.2	# Sube (+) o baja (-) la caja
 
 @export_group("Reacciones")
 @export var hit_stun_time: float = 0.35
 @export var knockback_force: float = 4.0
 @export_range(0.0, 1.0) var block_damage_multiplier: float = 0.2
+@export var slide_off_speed: float = 6.0	# Fuerza para resbalar de la cabeza del rival
 
 signal health_changed(player_id: int, current: int, maximum: int)
 signal died(player_id: int)				# main.gd deberá escuchar esto para mostrar el Game Over
@@ -44,35 +51,123 @@ var _hit_targets: Array[Fighter] = []	# Puede pegar a varios a la vez??
 @onready var hitbox: Area3D = $AttackHitbox
 @onready var hitbox_shape: CollisionShape3D = $AttackHitbox/CollisionShape3D
 @onready var anim: AnimationPlayer = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+var _playback: AnimationNodeStateMachinePlayback
+var _animation_tree: AnimationTree
+var _has_backward_walk: bool = false
+var _walking_backward: bool = false
 
 func _ready() -> void:
 	health = max_health
 	add_to_group("fighters")
 	axis_lock_linear_x = true	# Para el 2.5D (solo se mueve en el plano ZY (arriba/abajo/izq/dcha)
 	hitbox.body_entered.connect(_on_hitbox_body_entered)
+	_setup_hitbox()
 	_set_hitbox_active(false)
-	
+	_setup_animation_tree()
 	# call_deferred se ejecuta después de las físicas etc.
 	health_changed.emit.call_deferred(player_id, health, max_health)
+
+func _setup_hitbox() -> void:
+	var height := 1.0
+	var body_shape := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if body_shape:
+		height = body_shape.position.y
+	
+	var box := BoxShape3D.new()
+	box.size = Vector3(attack_reach, attack_height, 1.0)
+	hitbox_shape.shape = box
+	hitbox_shape.transform = Transform3D.IDENTITY
+	
+	# Delante del personaje (+X local)
+	hitbox.transform = Transform3D.IDENTITY
+	hitbox.position = Vector3(attack_reach / 2.0, height + attack_offset_y, 0.0)
+	
+	hitbox.monitoring = true
+	hitbox.collision_mask = 0xFFFFFFFF
+
+func _setup_animation_tree() -> void:
+	if anim == null:
+		return
+	
+	var machine := AnimationNodeStateMachine.new()
+	var names: Array[String] = []
+	
+	# Un estado por cada animación que exista
+	for wanted in ["idle", "walk", "jump", "attack", "attack2", "block", "hit", "ko"]:
+		var real := _resolve_animation(wanted)
+		if real.is_empty() or real in names:
+			continue
+		var node := AnimationNodeAnimation.new()
+		node.animation = real
+		machine.add_node(real, node)
+		names.append(real)
+		if wanted == "walk" and reverse_walk_when_retreating:
+			var backward := AnimationNodeAnimation.new()
+			backward.animation = real
+			backward.play_mode = AnimationNodeAnimation.PLAY_MODE_BACKWARD
+			machine.add_node(BACKWARD_WALK_STATE, backward)
+			names.append(String(BACKWARD_WALK_STATE))
+			_has_backward_walk = true
+	
+	# Transiciones con mezcla entre todos los estados
+	for a in names:
+		for b in names:
+			if a != b:
+				var transition := AnimationNodeStateMachineTransition.new()
+				transition.xfade_time = animation_crossfade_time
+				machine.add_transition(a, b, transition)
+	
+	var tree := AnimationTree.new()
+	_animation_tree = tree
+	tree.tree_root = machine
+	anim.get_parent().add_child(tree)
+	tree.anim_player = tree.get_path_to(anim)
+	tree.active = true
+	_playback = tree.get("parameters/playback")
+	
+	var idle := _resolve_animation("idle")
+	if not idle.is_empty():
+		_playback.start(idle)
+
 
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
 	_handle_state(delta)
 	
 	move_and_slide()
+	_slide_off_rival(delta)
+
+func _slide_off_rival(delta: float) -> void:
+	# Mira qué hay justo debajo, sin mover al personaje
+	var collision := move_and_collide(Vector3.DOWN * 0.1, true)
+	if collision == null:
+		return
+	
+	var below := collision.get_collider() as Fighter
+	if below == null or global_position.y < below.global_position.y + 0.3:
+		return
+	
+	# Hacia el lado en el que ya está
+	var dir := signf(global_position.z - below.global_position.z)
+	if dir == 0.0:
+		dir = -float(facing)
+	
+	var push := Vector3(0.0, 0.0, dir * slide_off_speed * delta)
+	move_and_collide(push)
+	below.move_and_collide(-push)	# Así funciona también junto a una pared
 
 func _handle_state(delta: float) -> void:
 	match state:
 		State.KO:
-			velocity.x = move_toward(velocity.x, 0.0, speed * 4.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, speed * 4.0 * delta)
 		State.HIT:
 			_state_time -= delta
-			velocity.x = move_toward(velocity.x, 0.0, speed * 2.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, speed * 2.0 * delta)
 			if _state_time <= 0.0:
 				_change_state(State.IDLE)
 		State.ATTACK:
 			_update_attack(delta)
-			velocity.x = move_toward(velocity.x, 0.0, speed * 6.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, speed * 6.0 * delta)
 		_:
 			_face_rival()
 			_handle_actions()
@@ -103,7 +198,7 @@ func _handle_actions() -> void:
 	var on_floor := is_on_floor()
 	
 	# Cubrirse
-	if on_floor and Input.is_action_just_pressed(_action("down")):
+	if on_floor and Input.is_action_pressed(_action("down")):
 		velocity.z = 0.0
 		_change_state(State.BLOCK)
 		return
@@ -124,7 +219,10 @@ func _handle_actions() -> void:
 	elif absf(dir) > 0.01:
 		# Solo cambia al estado de caminar si está en el suelo
 		# Si está en el aire puede moverse pero sigue en estado JUMP
-		_change_state(State.WALK)
+		var backward := _has_backward_walk and dir != facing
+		var changed_direction := _walking_backward != backward
+		_walking_backward = backward
+		_change_state(State.WALK, changed_direction)
 	else:
 		_change_state(State.IDLE)
 
@@ -148,12 +246,13 @@ func _face_rival() -> void:
 		facing = 1
 		rotation.y = -PI / 2.0
 	else:
-		facing -1
+		facing = -1
 		rotation.y = PI / 2.0
 
 func _start_attack(type: int) -> void:
 	if type == 1:
 		_attack = {
+			"animation": "attack",
 			"damage": attack1_damage,
 			"startup": attack1_startup,
 			"active": attack1_active,
@@ -161,6 +260,7 @@ func _start_attack(type: int) -> void:
 		}
 	else:
 		_attack = {
+			"animation": "attack2",
 			"damage": attack2_damage,
 			"startup": attack2_startup,
 			"active": attack2_active,
@@ -168,6 +268,8 @@ func _start_attack(type: int) -> void:
 		}
 	_hit_targets.clear()
 	_change_state(State.ATTACK, true)
+	if is_on_floor():
+		velocity.z = 0.0
 
 func _update_attack(delta: float) -> void:
 	_state_time += delta
@@ -201,11 +303,7 @@ func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void
 		# No se comprueba que amount no sea negativo pero no debería pasar
 		amount = int(ceil(amount * block_damage_multiplier))
 	
-	health = max(health - amount, 0)
-	health_changed.emit(player_id, health, max_health)
-	
-	if health == 0:
-		_ko()
+	if not _lose_health(amount):
 		return
 	
 	if state != State.BLOCK:
@@ -217,8 +315,27 @@ func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void
 		_change_state(State.HIT, true)
 		_state_time = hit_stun_time			# En el estado HIT cuenta hacia atrás
 
+func recover_from_water(landing: Vector3, damage: int) -> void:
+	global_position = landing
+	reset_physics_interpolation()
+	velocity = Vector3.ZERO
+	if _lose_health(damage):
+		_set_hitbox_active(false)
+		_change_state(State.IDLE, true)
+
+
+func _lose_health(amount: int) -> bool:
+	health = maxi(health - amount, 0)
+	health_changed.emit(player_id, health, max_health)
+	if health == 0:
+		_ko()
+	return health > 0
+
+
 func _ko() -> void:
 	_set_hitbox_active(false)
+	if _animation_tree != null:
+		_animation_tree.process_mode = Node.PROCESS_MODE_ALWAYS
 	_change_state(State.KO, true)
 	died.emit(player_id)
 
@@ -230,9 +347,13 @@ func _change_state(new_state: State, force: bool = false) -> void:
 	_state_time = 0.0
 	match state:
 		State.IDLE: _play("idle")
-		State.WALK: _play("walk")
+		State.WALK:
+			if _walking_backward:
+				_playback.travel(BACKWARD_WALK_STATE)
+			else:
+				_play("walk")
 		State.JUMP: _play("jump")
-		State.ATTACK: _play("attack")
+		State.ATTACK: _play(_attack.get("animation", "attack"))
 		State.BLOCK: _play("block")
 		State.HIT: _play("hit")
 		State.KO: _play("ko")
@@ -241,13 +362,37 @@ func _play(anim_name: String) -> void:
 	if anim == null:
 		return
 	
-	# Animaciones de reserva por si una falta (jump o ko)
-	var fallback := {"jump": "idle", "ko": "hit"}
-	if not anim.has_animation(anim_name):
-		# Devuelve el fallback si no la encuentra, y si tampoco hay fallback devuelve "idle"
-		# MIRAR AQUÍ SI EL PERSONAJE NO SE MUEVE xd
-		anim_name = fallback.get(anim_name, "idle")
-		if not anim.has_animation(anim_name):
-			return	# Si sigue sin existir la animación, sale
+	# Animaciones de reserva por si alguna falta.
+	var fallback := {"jump": "idle", "attack2": "attack", "ko": "hit"}
 	
-	anim.play(anim_name, animation_crossfade_time)
+	# Buscar la animación ignorando mayúsculas y minúsculas.
+	var resolved_name := _resolve_animation(anim_name)
+	
+	# Si no existe, buscar la animación de reserva.
+	if resolved_name.is_empty():
+		resolved_name = _resolve_animation(
+			fallback.get(anim_name, "idle")
+		)
+	
+	# Si tampoco existe la alternativa, no reproducir nada.
+	if resolved_name.is_empty():
+		return
+	
+	if _playback.get_current_node() == resolved_name:
+		_playback.start(resolved_name)
+	else:
+		_playback.travel(resolved_name)
+
+
+# Resuelve el nombre real de una animación.
+func _resolve_animation(anim_name: String) -> String:
+	# Priorizar una coincidencia exacta.
+	if anim.has_animation(anim_name):
+		return anim_name
+	
+	# Buscar ignorando mayúsculas y minúsculas.
+	for available_name in anim.get_animation_list():
+		if available_name.to_lower() == anim_name.to_lower():
+			return available_name
+	
+	return ""
