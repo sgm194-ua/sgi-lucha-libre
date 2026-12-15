@@ -12,7 +12,7 @@ const RIGHT_PANEL_OFFSETS: Dictionary[StringName, Vector3] = {
 }
 
 const LEFT_PANEL_OFFSETS: Dictionary[StringName, Vector3] = {
-	&"Sergio": Vector3(0.43, 0, 0),
+	&"Sergio": Vector3(0.05, 0, 0),
 	&"Javi": Vector3(0.10, 0.08, 0),
 }
 
