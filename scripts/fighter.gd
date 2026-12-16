@@ -39,7 +39,7 @@ const BACKWARD_WALK_STATE := &"walk_backward"
 signal health_changed(player_id: int, current: int, maximum: int)
 signal died(player_id: int)				# main.gd deberá escuchar esto para mostrar el Game Over
 
-enum State { IDLE, WALK, JUMP, ATTACK, BLOCK, HIT, KO }
+enum State { IDLE, WALK, JUMP, ATTACK, BLOCK, HIT, KO, VICTORY }
 
 var health: int
 var facing: int = 1		# -1 es mirar hacia -Z (izquierda), 1 es mirar hacia +Z (derecha)
@@ -58,6 +58,9 @@ var _attack_node: AnimationNodeAnimation
 var _animation_tree: AnimationTree
 var _has_backward_walk: bool = false
 var _walking_backward: bool = false
+var _victory_has_animation: bool = false
+@export var victory_jumps: int = 3	# Saltos de celebración si no tiene animación victory
+var _victory_jumps_done: int = 0
 
 func _ready() -> void:
 	health = max_health
@@ -96,7 +99,7 @@ func _setup_animation_tree() -> void:
 	var names: Array[String] = []
 	
 	# Un estado por cada animación que exista
-	for wanted in ["idle", "walk", "jump", "attack", "attack2", "block", "hit", "ko"]:
+	for wanted in ["idle", "walk", "jump", "attack", "attack2", "block", "hit", "ko", "victory"]:
 		var real := _resolve_animation(wanted)
 		if real.is_empty() or real in names:
 			continue
@@ -176,6 +179,13 @@ func _handle_state(delta: float) -> void:
 		State.ATTACK:
 			_update_attack(delta)
 			velocity.z = move_toward(velocity.z, 0.0, speed * 6.0 * delta)
+		State.VICTORY:
+			_face_rival()
+			velocity.z = move_toward(velocity.z, 0.0, speed * 6.0 * delta)
+			# Sin animación de victoria, salta un número fijo de veces
+			if not _victory_has_animation and is_on_floor() and _victory_jumps_done < victory_jumps:
+				velocity.y = jump_velocity
+				_victory_jumps_done += 1
 		_:
 			_face_rival()
 			_handle_actions()
@@ -351,6 +361,16 @@ func _ko() -> void:
 	_change_state(State.KO, true)
 	died.emit(player_id)
 
+func celebrate() -> void:
+	if state == State.KO or state == State.VICTORY:
+		return
+	_set_hitbox_active(false)
+	_victory_has_animation = anim != null and not _resolve_animation("victory").is_empty()
+	if _animation_tree != null:
+		_animation_tree.process_mode = Node.PROCESS_MODE_ALWAYS
+	_victory_jumps_done = 0
+	_change_state(State.VICTORY, true)
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _change_state(new_state: State, force: bool = false) -> void:
 	if new_state == state and not force:
@@ -369,6 +389,9 @@ func _change_state(new_state: State, force: bool = false) -> void:
 		State.BLOCK: _play("block")
 		State.HIT: _play("hit")
 		State.KO: _play("ko")
+		State.VICTORY:
+			if _victory_has_animation:
+				_play("victory")
 
 func _play(anim_name: String) -> void:
 	if anim == null:

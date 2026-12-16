@@ -4,6 +4,8 @@ extends Node3D
 const MATCH_JUMP_VELOCITY := 9.0
 
 @export var spawn_match_fighters: bool = true
+@export var game_over_delay: float = 1.7	# Segundos entre el K.O. y el cartel de victoria
+@export var victory_delay: float = 0.5	# Segundos entre el K.O. y la celebración del ganador
 
 @onready var hud: CombatHUD = $HUD
 
@@ -83,6 +85,15 @@ func _on_fighter_died(defeated_id: int) -> void:
 		return
 
 	combat_finished = true
+
+	var winner: Fighter = player2 if defeated_id == 1 else player1
+
+	# Primero se ve caer al derrotado, y después celebra el ganador
+	await get_tree().create_timer(victory_delay).timeout
+	winner.celebrate()
+
+	# El tiempo que queda hasta el cartel
+	await get_tree().create_timer(maxf(game_over_delay - victory_delay, 0.0)).timeout
 
 	if defeated_id == 1:
 		hud.show_game_over(2)
