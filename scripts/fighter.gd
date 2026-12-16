@@ -55,14 +55,20 @@ var _hit_targets: Array[Fighter] = []	# Puede pegar a varios a la vez??
 @onready var anim: AnimationPlayer = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 var _playback: AnimationNodeStateMachinePlayback
 var _attack_node: AnimationNodeAnimation
+var _attack2_node: AnimationNodeAnimation
 var _animation_tree: AnimationTree
 var _has_backward_walk: bool = false
 var _walking_backward: bool = false
 var _victory_has_animation: bool = false
 @export var victory_jumps: int = 3	# Saltos de celebración si no tiene animación victory
 var _victory_jumps_done: int = 0
+var _model_base_basis: Basis
+@export var block_crouch_scale: float = 0.99	# Cuánto se agacha al cubrirse
+var _block_tween: Tween
+var _block_amount: float = 0.0
 
 func _ready() -> void:
+	_model_base_basis = model.transform.basis
 	health = max_health
 	add_to_group("fighters")
 	axis_lock_linear_x = true	# Para el 2.5D (solo se mueve en el plano ZY (arriba/abajo/izq/dcha)
@@ -105,11 +111,14 @@ func _setup_animation_tree() -> void:
 			continue
 		var node := AnimationNodeAnimation.new()
 		node.animation = real
-		if wanted == "attack":
-			_attack_node = node
+		if wanted == "attack" or wanted == "attack2":
 			node.use_custom_timeline = true
 			node.stretch_time_scale = true
 			node.loop_mode = Animation.LOOP_NONE
+			if wanted == "attack":
+				_attack_node = node
+			else:
+				_attack2_node = node
 		machine.add_node(real, node)
 		names.append(real)
 		if wanted == "walk" and reverse_walk_when_retreating:
@@ -290,8 +299,11 @@ func _start_attack(type: int) -> void:
 	_change_state(State.ATTACK, true)
 	if is_on_floor():
 		velocity.z = 0.0
+	var total_time: float = _attack.startup + _attack.active + _attack.recovery
 	if _attack_node:
-		_attack_node.timeline_length = _attack.startup + _attack.active + _attack.recovery
+		_attack_node.timeline_length = total_time
+	if _attack2_node:
+		_attack2_node.timeline_length = total_time
 
 func _update_attack(delta: float) -> void:
 	_state_time += delta
@@ -359,7 +371,37 @@ func _ko() -> void:
 	if _animation_tree != null:
 		_animation_tree.process_mode = Node.PROCESS_MODE_ALWAYS
 	_change_state(State.KO, true)
+	if anim == null or _resolve_animation("ko").is_empty():
+		_fall_over()
 	died.emit(player_id)
+
+func _fall_over() -> void:
+	if _block_tween:
+		_block_tween.kill()
+	model.position.y += 0.1
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)	# Sigue funcionando con el juego pausado
+	tween.tween_method(_set_model_tilt, 0.0, PI / 2.0, 0.5) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+func _set_model_tilt(angle: float) -> void:
+	# Gira el modelo sobre el eje Z, respetando su orientación original
+	model.transform.basis = Basis(Vector3.BACK, angle) * _model_base_basis
+
+func _has_animation(anim_name: String) -> bool:
+	return anim != null and not _resolve_animation(anim_name).is_empty()
+
+func _set_block_pose(active: bool) -> void:
+	if _block_tween:
+		_block_tween.kill()
+	_block_tween = create_tween()
+	_block_tween.tween_method(_apply_block_pose, _block_amount, 1.0 if active else 0.0, 0.08)
+
+func _apply_block_pose(amount: float) -> void:
+	_block_amount = amount
+	var squash := Basis.from_scale(Vector3(1.0, lerpf(1.0, block_crouch_scale, amount), 1.0))
+	var lean := Basis(Vector3.BACK, 0.12 * amount)	# Inclinación hacia atras
+	model.transform.basis = lean * squash * _model_base_basis
 
 func celebrate() -> void:
 	if state == State.KO or state == State.VICTORY:
@@ -375,6 +417,8 @@ func celebrate() -> void:
 func _change_state(new_state: State, force: bool = false) -> void:
 	if new_state == state and not force:
 		return
+	if state == State.BLOCK and _block_amount > 0.0:
+		_set_block_pose(false)
 	state = new_state
 	_state_time = 0.0
 	match state:
@@ -386,7 +430,10 @@ func _change_state(new_state: State, force: bool = false) -> void:
 				_play("walk")
 		State.JUMP: _play("jump")
 		State.ATTACK: _play(_attack.get("animation", "attack"))
-		State.BLOCK: _play("block")
+		State.BLOCK:
+			_play("block")
+			if not _has_animation("block"):
+				_set_block_pose(true)
 		State.HIT: _play("hit")
 		State.KO: _play("ko")
 		State.VICTORY:
