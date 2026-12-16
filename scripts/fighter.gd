@@ -27,6 +27,8 @@ const BACKWARD_WALK_STATE := &"walk_backward"
 @export var attack_reach: float = 1	# Alcance del golpe
 @export var attack_height: float = 0.5	# Grosor vertical de la caja
 @export var attack_offset_y: float = 0.2	# Sube (+) o baja (-) la caja
+@export var attack1_knockback_multiplier: float = 1.0	# Retroceso del golpe normal
+@export var attack2_knockback_multiplier: float = 1.75	# Retroceso del golpe fuerte
 
 @export_group("Reacciones")
 @export var hit_stun_time: float = 0.35
@@ -52,6 +54,7 @@ var _hit_targets: Array[Fighter] = []	# Puede pegar a varios a la vez??
 @onready var hitbox_shape: CollisionShape3D = $AttackHitbox/CollisionShape3D
 @onready var anim: AnimationPlayer = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 var _playback: AnimationNodeStateMachinePlayback
+var _attack_node: AnimationNodeAnimation
 var _animation_tree: AnimationTree
 var _has_backward_walk: bool = false
 var _walking_backward: bool = false
@@ -99,6 +102,11 @@ func _setup_animation_tree() -> void:
 			continue
 		var node := AnimationNodeAnimation.new()
 		node.animation = real
+		if wanted == "attack":
+			_attack_node = node
+			node.use_custom_timeline = true
+			node.stretch_time_scale = true
+			node.loop_mode = Animation.LOOP_NONE
 		machine.add_node(real, node)
 		names.append(real)
 		if wanted == "walk" and reverse_walk_when_retreating:
@@ -254,6 +262,7 @@ func _start_attack(type: int) -> void:
 		_attack = {
 			"animation": "attack",
 			"damage": attack1_damage,
+			"knockback": attack1_knockback_multiplier,
 			"startup": attack1_startup,
 			"active": attack1_active,
 			"recovery": attack1_recovery,
@@ -262,6 +271,7 @@ func _start_attack(type: int) -> void:
 		_attack = {
 			"animation": "attack2",
 			"damage": attack2_damage,
+			"knockback": attack2_knockback_multiplier,
 			"startup": attack2_startup,
 			"active": attack2_active,
 			"recovery": attack2_recovery,
@@ -270,6 +280,8 @@ func _start_attack(type: int) -> void:
 	_change_state(State.ATTACK, true)
 	if is_on_floor():
 		velocity.z = 0.0
+	if _attack_node:
+		_attack_node.timeline_length = _attack.startup + _attack.active + _attack.recovery
 
 func _update_attack(delta: float) -> void:
 	_state_time += delta
@@ -293,9 +305,9 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 	if body in _hit_targets:
 		return		# Para que cada golpe solo haga daño una vez por ataque
 	_hit_targets.append(body)
-	body.take_damage(_attack.damage, global_position)
+	body.take_damage(_attack.damage, global_position, _attack.knockback)
 
-func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void:
+func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO, knockback_multiplier: float = 1.0) -> void:
 	if state == State.KO:
 		return
 	
@@ -311,7 +323,7 @@ func take_damage(amount: int, attacker_position: Vector3 = Vector3.ZERO) -> void
 		
 		# push contiene el signo del knockback
 		var push := signf(global_position.z - attacker_position.z)
-		velocity.z = push * knockback_force
+		velocity.z = push * knockback_force * knockback_multiplier
 		_change_state(State.HIT, true)
 		_state_time = hit_stun_time			# En el estado HIT cuenta hacia atrás
 
