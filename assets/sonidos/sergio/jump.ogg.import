@@ -3,11 +3,12 @@
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
 uid="uid://5g563eh4ehjw"
-valid=false
+path="res://.godot/imported/jump.ogg-366f58ad924ca486e1147f1b571833bc.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/sonidos/sergio/jump.ogg"
+dest_files=["res://.godot/imported/jump.ogg-366f58ad924ca486e1147f1b571833bc.oggvorbisstr"]
 
 [params]
 

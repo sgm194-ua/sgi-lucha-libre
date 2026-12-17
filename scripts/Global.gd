@@ -15,6 +15,18 @@ const FIGHTER_PATHS: Dictionary[StringName, String] = {
 	&"Samuel": "res://scenes/fighter_samuel.tscn",
 }
 
+const SOUND_FOLDERS: Dictionary[StringName, String] = {
+	# Nota para quién cambie esto.
+	# Los nombres de la izquierda son los nombres "artísticos",
+	# pero los de la derecha son nombres de carpetas, así que si los vas a 
+	# cambiar mira que sigan siendo los nombres de las carpetas de sonidos
+	&"Sergio": "sergio",
+	&"Iker": "iker",
+	&"Javi": "javi",
+	&"Israel": "israel",
+	&"Samuel": "samuel",
+}
+
 var selected_map: Map = Map.BUDAPEST
 var player1_fighter: StringName = &"Sergio"
 var player2_fighter: StringName = &"Javi"
@@ -26,3 +38,10 @@ func get_fighter_scene(fighter: StringName) -> PackedScene:
 
 func get_map_scene() -> PackedScene:
 	return load(MAP_PATHS[selected_map]) as PackedScene
+
+
+func get_fighter_sound(fighter: StringName, sound: String) -> AudioStream:
+	var path := "res://assets/sonidos/%s/%s.ogg" % [SOUND_FOLDERS[fighter], sound]
+	if not ResourceLoader.exists(path):
+		return null
+	return load(path) as AudioStream

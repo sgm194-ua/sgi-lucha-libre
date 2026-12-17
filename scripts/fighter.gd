@@ -3,6 +3,16 @@ extends CharacterBody3D
 
 const BACKWARD_WALK_STATE := &"walk_backward"
 
+# Por defecto vale sergio pq de momento es el unico que tiene sonidos
+@export var sound_folder: String = "sergio"
+
+@onready var sfx_attack1: AudioStreamPlayer3D = $SfxAttack1
+@onready var sfx_attack2: AudioStreamPlayer3D = $SfxAttack2
+@onready var sfx_death: AudioStreamPlayer3D = $SfxDeath
+@onready var sfx_walk: AudioStreamPlayer3D = $SfxWalk
+@onready var sfx_jump: AudioStreamPlayer3D = $SfxJump
+@onready var sfx_land: AudioStreamPlayer3D = $SfxLand
+
 @export var player_id: int = 1		# Esto puede valer 1 o 2
 @export var speed: float = 5.0
 @export var jump_velocity: float = 6.0
@@ -68,6 +78,7 @@ var _block_tween: Tween
 var _block_amount: float = 0.0
 
 func _ready() -> void:
+	_load_sounds()
 	_model_base_basis = model.transform.basis
 	health = max_health
 	add_to_group("fighters")
@@ -78,6 +89,21 @@ func _ready() -> void:
 	_setup_animation_tree()
 	# call_deferred se ejecuta después de las físicas etc.
 	health_changed.emit.call_deferred(player_id, health, max_health)
+
+func _load_sounds() -> void:
+	var fighter_name: StringName = Global.player1_fighter
+	if player_id==2:
+		fighter_name = Global.player2_fighter
+	
+	# Esto funciona pq main.gd asigna el id antes de hacer add_child
+	sfx_attack1.stream = Global.get_fighter_sound(fighter_name, "attack1")
+	sfx_attack2.stream = Global.get_fighter_sound(fighter_name, "attack2")
+	sfx_death.stream = Global.get_fighter_sound(fighter_name, "death")
+	sfx_jump.stream = Global.get_fighter_sound(fighter_name, "jump")
+	sfx_walk.stream = Global.get_fighter_sound(fighter_name, "walk")
+	sfx_land.stream = Global.get_fighter_sound(fighter_name, "land")
+	# Esto hace falta para que el sonido de K.O. no se pare a mitad
+	sfx_death.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _setup_hitbox() -> void:
 	var height := 1.0
@@ -149,12 +175,22 @@ func _setup_animation_tree() -> void:
 	if not idle.is_empty():
 		_playback.start(idle)
 
+func play_sound(sfx: AudioStreamPlayer3D, check_playing: bool=true) -> void:
+	if check_playing:
+		if not sfx.playing:
+			sfx.play()
+	else:
+		sfx.play()
 
 func _physics_process(delta: float) -> void:
+	var was_on_floor: bool = is_on_floor()
 	_apply_gravity(delta)
 	_handle_state(delta)
 	
 	move_and_slide()
+	# No va a sonar nada si no hay animación de land
+	if is_on_floor() and not was_on_floor:
+		play_sound(sfx_land, false)
 	_slide_off_rival(delta)
 
 func _slide_off_rival(delta: float) -> void:
@@ -211,9 +247,11 @@ func _apply_gravity(delta: float) -> void:
 func _handle_jump() -> void:
 	if is_on_floor() and Input.is_action_just_pressed(_action("up")):
 		velocity.y = jump_velocity
+		play_sound(sfx_jump, false)
 
 func _handle_movement() -> int:
 	var dir: float = Input.get_axis(_action("left"), _action("right"))
+	
 	if absf(dir) > 0.01:
 		velocity.z = dir * speed
 	else:
@@ -250,6 +288,7 @@ func _handle_actions() -> void:
 		var changed_direction := _walking_backward != backward
 		_walking_backward = backward
 		_change_state(State.WALK, changed_direction)
+		play_sound(sfx_walk, true)
 	else:
 		_change_state(State.IDLE)
 
@@ -286,6 +325,7 @@ func _start_attack(type: int) -> void:
 			"active": attack1_active,
 			"recovery": attack1_recovery,
 		}
+		play_sound(sfx_attack1, true)
 	else:
 		_attack = {
 			"animation": "attack2",
@@ -295,6 +335,8 @@ func _start_attack(type: int) -> void:
 			"active": attack2_active,
 			"recovery": attack2_recovery,
 		}
+		play_sound(sfx_attack2, true)
+	
 	_hit_targets.clear()
 	_change_state(State.ATTACK, true)
 	if is_on_floor():
@@ -368,6 +410,7 @@ func _lose_health(amount: int) -> bool:
 
 func _ko() -> void:
 	_set_hitbox_active(false)
+	play_sound(sfx_death, true)
 	if _animation_tree != null:
 		_animation_tree.process_mode = Node.PROCESS_MODE_ALWAYS
 	_change_state(State.KO, true)
@@ -417,6 +460,8 @@ func celebrate() -> void:
 func _change_state(new_state: State, force: bool = false) -> void:
 	if new_state == state and not force:
 		return
+	if new_state != State.WALK and sfx_walk.playing:
+		sfx_walk.stop()
 	if state == State.BLOCK and _block_amount > 0.0:
 		_set_block_pose(false)
 	state = new_state

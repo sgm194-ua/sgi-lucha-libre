@@ -28,3 +28,15 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
 shape = SubResource("BoxShape3D_2sijg")
 disabled = true
+
+[node name="SfxAttack1" type="AudioStreamPlayer3D" parent="." unique_id=793003214]
+
+[node name="SfxAttack2" type="AudioStreamPlayer3D" parent="." unique_id=503275937]
+
+[node name="SfxDeath" type="AudioStreamPlayer3D" parent="." unique_id=1734917148]
+
+[node name="SfxWalk" type="AudioStreamPlayer3D" parent="." unique_id=580573658]
+
+[node name="SfxJump" type="AudioStreamPlayer3D" parent="." unique_id=1414126060]
+
+[node name="SfxLand" type="AudioStreamPlayer3D" parent="." unique_id=675534985]
