@@ -175,12 +175,24 @@ func _setup_animation_tree() -> void:
 	if not idle.is_empty():
 		_playback.start(idle)
 
-func play_sound(sfx: AudioStreamPlayer3D, check_playing: bool=true) -> void:
+func play_sound(sfx: AudioStreamPlayer3D, check_playing: bool=true,
+				check_conflicting_sounds: bool=true) -> void:
 	if check_playing:
 		if not sfx.playing:
 			sfx.play()
-	else:
-		sfx.play()
+			return
+	if check_conflicting_sounds:
+		if sfx == sfx_jump:
+			if sfx_land.playing:
+				sfx_land.stop()
+			if sfx_walk.playing:
+				sfx_walk.stop()
+		if sfx == sfx_attack1 or sfx == sfx_attack2:
+			if sfx_land.playing:
+				sfx_land.stop()
+			if sfx_walk.playing:
+				sfx_walk.stop()
+	sfx.play()
 
 func _physics_process(delta: float) -> void:
 	var was_on_floor: bool = is_on_floor()
