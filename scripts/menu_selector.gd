@@ -44,6 +44,7 @@ func _play_select_sound(fighter: StringName) -> void:
 	var stream := Global.get_fighter_sound(fighter, "select")
 	if stream == null:
 		return
+	select_sfx.volume_db = -9.0 if fighter == &"Samuel" else 0.0
 	select_sfx.stream = stream
 	select_sfx.play()
 

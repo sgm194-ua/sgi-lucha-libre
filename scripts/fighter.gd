@@ -5,6 +5,7 @@ const BACKWARD_WALK_STATE := &"walk_backward"
 
 # Por defecto vale sergio pq de momento es el unico que tiene sonidos
 @export var sound_folder: String = "sergio"
+@export var attack_sound_on_impact: bool = false
 
 @onready var sfx_attack1: AudioStreamPlayer3D = $SfxAttack1
 @onready var sfx_attack2: AudioStreamPlayer3D = $SfxAttack2
@@ -177,10 +178,8 @@ func _setup_animation_tree() -> void:
 
 func play_sound(sfx: AudioStreamPlayer3D, check_playing: bool=true,
 				check_conflicting_sounds: bool=true) -> void:
-	if check_playing:
-		if not sfx.playing:
-			sfx.play()
-			return
+	if sfx.stream == null or (check_playing and sfx.playing):
+		return
 	if check_conflicting_sounds:
 		if sfx == sfx_jump:
 			if sfx_land.playing:
@@ -337,7 +336,8 @@ func _start_attack(type: int) -> void:
 			"active": attack1_active,
 			"recovery": attack1_recovery,
 		}
-		play_sound(sfx_attack1, true)
+		if not attack_sound_on_impact:
+			play_sound(sfx_attack1, true)
 	else:
 		_attack = {
 			"animation": "attack2",
@@ -347,7 +347,8 @@ func _start_attack(type: int) -> void:
 			"active": attack2_active,
 			"recovery": attack2_recovery,
 		}
-		play_sound(sfx_attack2, true)
+		if not attack_sound_on_impact:
+			play_sound(sfx_attack2, true)
 	
 	_hit_targets.clear()
 	_change_state(State.ATTACK, true)
@@ -360,8 +361,12 @@ func _start_attack(type: int) -> void:
 		_attack2_node.timeline_length = total_time
 
 func _update_attack(delta: float) -> void:
+	var previous_time := _state_time
 	_state_time += delta
 	var startup: float = _attack.startup
+	if attack_sound_on_impact and previous_time < startup and _state_time >= startup:
+		var sound := sfx_attack2 if _attack.animation == "attack2" else sfx_attack1
+		play_sound(sound, false)
 	var active_end: float = startup + _attack.active
 	var total: float = active_end + _attack.recovery
 	
