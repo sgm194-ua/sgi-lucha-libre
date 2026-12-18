@@ -1,6 +1,6 @@
 extends Node
 
-const MUSIC_VOLUME_DB := -10.0	# Volumen normal de la música
+const MUSIC_VOLUME_DB := -30.0	# Volumen normal de la música
 const SILENT_DB := -60.0		# Volumen "apagado" durante el fade
 const FADE_TIME := 0.8			# Tiempo (s) a cada mitad del fade
 
