@@ -57,6 +57,7 @@ var state: State = State.IDLE
 var _state_time: float = 0.0
 var _attack: Dictionary = {}
 var _hit_targets: Array[Fighter] = []	# Puede pegar a varios a la vez??
+var _initial_jump_done: bool = false         # Para que no suene el sonido land al inicio
 
 @onready var model: Node3D = $Model
 @onready var hitbox: Area3D = $AttackHitbox
@@ -199,7 +200,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	# No va a sonar nada si no hay animación de land
 	if is_on_floor() and not was_on_floor:
-		play_sound(sfx_land, false)
+		if _initial_jump_done:
+			play_sound(sfx_land, false)
+		else:
+			_initial_jump_done = true
 	_slide_off_rival(delta)
 
 func _slide_off_rival(delta: float) -> void:

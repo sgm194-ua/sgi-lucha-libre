@@ -9,10 +9,8 @@ extends Control
 
 var current_player: int = 0
 var choices: Array[StringName] = [&"", &""]
-var _player_select_sfx := AudioStreamPlayer.new()
 
 func _ready() -> void:
-	add_child(_player_select_sfx)
 	player1_button.pressed.connect(_edit_player.bind(0))
 	player2_button.pressed.connect(_edit_player.bind(1))
 	var first_slot: Button = %Sergio
