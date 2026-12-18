@@ -62,6 +62,8 @@ func play_music(path: String) -> void:
 	if _audio_player.playing:
 		# Baja el volumen a la canción actual antes de cambiarla
 		_tween.tween_property(_audio_player, "volume_db", SILENT_DB, FADE_TIME)
+		# También baja el volumen al efecto select de cada jugador al entrar al mapa
+		_tween.tween_property(_player_sfx_player, "volume_db", SILENT_DB, FADE_TIME)
 	else:
 		_audio_player.volume_db = SILENT_DB
 	_tween.tween_callback(_start_stream.bind(stream))
