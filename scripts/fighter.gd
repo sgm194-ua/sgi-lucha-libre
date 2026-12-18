@@ -3,8 +3,6 @@ extends CharacterBody3D
 
 const BACKWARD_WALK_STATE := &"walk_backward"
 
-# Por defecto vale sergio pq de momento es el unico que tiene sonidos
-@export var sound_folder: String = "sergio"
 @export var attack_sound_on_impact: bool = false
 
 @onready var sfx_attack1: AudioStreamPlayer3D = $SfxAttack1

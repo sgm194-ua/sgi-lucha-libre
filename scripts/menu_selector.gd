@@ -28,8 +28,7 @@ func _ready() -> void:
 	first_slot.grab_focus()
 	
 	# Cosas de sonidos (tiene que ir después del grab_focus())
-	for btn: Button in [player1_button, player2_button, 
-						fight_button, %Fight, %BackToMaps]:
+	for btn: Button in [player1_button, player2_button, fight_button, %BackToMaps]:
 		btn.pressed.connect(SoundManager.play_menu_sfx_select.bind(btn))
 		btn.mouse_entered.connect(SoundManager.play_menu_sfx_select_hover.bind(btn))
 		btn.focus_entered.connect(SoundManager.play_menu_sfx_select_hover.bind(btn))
