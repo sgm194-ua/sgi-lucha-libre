@@ -18,6 +18,7 @@ func _ready() -> void:
 	var blink := create_tween().set_loops()
 	blink.tween_property(prompt, "modulate:a", 0.0, 0.45)
 	blink.tween_property(prompt, "modulate:a", 1.0, 0.45)
+	SoundManager.play_music(Global.MENU_MUSIC)
 
 
 func _layout_screen() -> void:

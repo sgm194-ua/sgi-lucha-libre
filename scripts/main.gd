@@ -35,6 +35,7 @@ func _ready() -> void:
 
 func _mount_map() -> void:
 	var map_scene := Global.get_map_scene()
+	SoundManager.play_music(Global.MAP_MUSIC[Global.selected_map])
 	if map_scene == null:
 		push_error("No se pudo cargar el mapa seleccionado.")
 		return

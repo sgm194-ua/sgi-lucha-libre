@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d0kjsm8p31mof" path="res://scripts/menu_selector.gd" id="1_menu"]
 [ext_resource type="Theme" uid="uid://dweij8kvh4sgk" path="res://assets/ui/selector_theme.tres" id="2_theme"]
-
 [ext_resource type="PackedScene" path="res://scenes/fighter_preview.tscn" id="3_preview"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_fighters"]
@@ -41,8 +40,8 @@ theme_override_constants/margin_bottom = 24
 
 [node name="Center" type="VBoxContainer" parent="Margin" unique_id=1253788477]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 22
+alignment = 1
 
 [node name="Title" type="Label" parent="Margin/Center" unique_id=1520917195]
 layout_mode = 2
@@ -50,19 +49,19 @@ theme_override_font_sizes/font_size = 38
 text = "Elige tu luchador"
 horizontal_alignment = 1
 
-[node name="Line" type="HBoxContainer" parent="Margin/Center"]
+[node name="Line" type="HBoxContainer" parent="Margin/Center" unique_id=1044227928]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="PreviewP1" parent="Margin/Center/Line" instance=ExtResource("3_preview")]
+[node name="PreviewP1" parent="Margin/Center/Line" unique_id=1908523262 instance=ExtResource("3_preview")]
 unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Menu" type="VBoxContainer" parent="Margin/Center/Line" unique_id=953236225]
 layout_mode = 2
 size_flags_horizontal = 3
-alignment = 1
 theme_override_constants/separation = 18
+alignment = 1
 
 [node name="Players" type="HBoxContainer" parent="Margin/Center/Line/Menu" unique_id=735955706]
 layout_mode = 2
@@ -154,7 +153,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Cambiar mapa"
 
-[node name="PreviewP2" parent="Margin/Center/Line" instance=ExtResource("3_preview")]
+[node name="PreviewP2" parent="Margin/Center/Line" unique_id=856797374 instance=ExtResource("3_preview")]
 unique_name_in_owner = true
 layout_mode = 2
-inward_turn = -0.30
+inward_turn = -0.3
