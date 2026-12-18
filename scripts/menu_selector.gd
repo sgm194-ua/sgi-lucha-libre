@@ -9,10 +9,10 @@ extends Control
 
 var current_player: int = 0
 var choices: Array[StringName] = [&"", &""]
-var select_sfx := AudioStreamPlayer.new()
+var _player_select_sfx := AudioStreamPlayer.new()
 
 func _ready() -> void:
-	add_child(select_sfx)
+	add_child(_player_select_sfx)
 	player1_button.pressed.connect(_edit_player.bind(0))
 	player2_button.pressed.connect(_edit_player.bind(1))
 	var first_slot: Button = %Sergio
@@ -26,7 +26,18 @@ func _ready() -> void:
 	%BackToMaps.pressed.connect(_return_to_maps)
 	_update_menu()
 	first_slot.grab_focus()
-
+	
+	# Cosas de sonidos (tiene que ir después del grab_focus())
+	for btn: Button in [player1_button, player2_button, 
+						fight_button, %Fight, %BackToMaps]:
+		btn.pressed.connect(SoundManager.play_menu_sfx_select.bind(btn))
+		btn.mouse_entered.connect(SoundManager.play_menu_sfx_select_hover.bind(btn))
+		btn.focus_entered.connect(SoundManager.play_menu_sfx_select_hover.bind(btn))
+	
+	for personaje: Button in roster.get_children():
+		# Sin el connect de pressed pq ahí ya suena el otro sonido
+		personaje.mouse_entered.connect(SoundManager.play_menu_sfx_select_hover.bind(personaje))
+		personaje.focus_entered.connect(SoundManager.play_menu_sfx_select_hover.bind(personaje))
 
 func _edit_player(player: int) -> void:
 	current_player = player
@@ -35,17 +46,11 @@ func _edit_player(player: int) -> void:
 
 func _on_fighter_selected(slot: BaseButton) -> void:
 	choices[current_player] = slot.name
-	_play_select_sound(slot.name)
+	SoundManager.play_player_select_sound(slot.name)
 	if current_player == 0 and choices[1] == &"":
 		current_player = 1
 	_update_menu()
 
-func _play_select_sound(fighter: StringName) -> void:
-	var stream := Global.get_fighter_sound(fighter, "select")
-	if stream == null:
-		return
-	select_sfx.stream = stream
-	select_sfx.play()
 
 func _preview_slot(slot: Button) -> void:
 	if not slot.disabled and choices[current_player].is_empty():

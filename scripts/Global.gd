@@ -15,6 +15,17 @@ const FIGHTER_PATHS: Dictionary[StringName, String] = {
 	&"Samuel": "res://scenes/fighter_samuel.tscn",
 }
 
+const MENU_MUSIC := \
+  "res://assets/sonidos/musica/nickpanek-hauntsync-style-cosmic-cthulhu-nu-doom-overture-565675.mp3"
+
+const MAP_MUSIC: Dictionary[Map, String] = {
+	Map.AULARIO_II: "res://assets/sonidos/musica/the_mountain-metal-doom-317789.mp3",
+	Map.BUDAPEST: "res://assets/sonidos/musica/warbringerghesh-abyssal-splitter-580391.mp3",
+}
+
+const SFX_MENU_SELECT_HOVER := "res://assets/sonidos/ui/select_hover.ogg"
+const SFX_MENU_SELECT := "res://assets/sonidos/ui/select.ogg"
+
 const SOUND_FOLDERS: Dictionary[StringName, String] = {
 	# Nota para quién cambie esto.
 	# Los nombres de la izquierda son los nombres "artísticos",
@@ -41,7 +52,13 @@ func get_map_scene() -> PackedScene:
 
 
 func get_fighter_sound(fighter: StringName, sound: String) -> AudioStream:
-	var path := "res://assets/sonidos/%s/%s.ogg" % [SOUND_FOLDERS[fighter], sound]
-	if not ResourceLoader.exists(path):
+	var path := get_fighter_sound_path(fighter, sound)
+	if path == "":
 		return null
 	return load(path) as AudioStream
+	
+func get_fighter_sound_path(fighter: StringName, sound: String) -> String:
+	var path := "res://assets/sonidos/%s/%s.ogg" % [SOUND_FOLDERS[fighter], sound]
+	if not ResourceLoader.exists(path):
+		return ""
+	return path
