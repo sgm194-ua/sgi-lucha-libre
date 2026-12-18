@@ -33,7 +33,7 @@ const SOUND_FOLDERS: Dictionary[StringName, String] = {
 	# cambiar mira que sigan siendo los nombres de las carpetas de sonidos
 	&"Sergio": "sergio",
 	&"Iker": "iker",
-	&"Javi": "javi",
+	&"Javi": "javier",
 	&"Israel": "israel",
 	&"Samuel": "samuel",
 }
