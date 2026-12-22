@@ -8,6 +8,7 @@ const FIGHTER_SELECTOR := "res://scenes/menu_selector.tscn"
 
 
 func _ready() -> void:
+	preload("res://scripts/selector_tools.gd").new().mount(self)
 	budapest_button.pressed.connect(_choose_map.bind(Global.Map.BUDAPEST))
 	aulario_button.pressed.connect(_choose_map.bind(Global.Map.AULARIO_II))
 	

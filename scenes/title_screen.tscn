@@ -77,7 +77,7 @@ layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
 theme_override_font_sizes/font_size = 116
-text = "UA Figther"
+text = "UA Fighter"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Heading" unique_id=1894216414]
@@ -97,6 +97,6 @@ offset_top = -76.0
 offset_bottom = -18.0
 theme_override_colors/font_color = Color(1, 0.91, 0.77, 1)
 theme_override_font_sizes/font_size = 26
-text = "press intro"
+text = "Pulsa Intro"
 horizontal_alignment = 1
 vertical_alignment = 1

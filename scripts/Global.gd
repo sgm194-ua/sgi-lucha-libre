@@ -62,3 +62,17 @@ func get_fighter_sound_path(fighter: StringName, sound: String) -> String:
 	if not ResourceLoader.exists(path):
 		return ""
 	return path
+
+
+# Solo presentación. Las claves también identifican los modelos y sonidos.
+const FIGHTER_NAMES: Dictionary[StringName, String] = {
+	&"Sergio": "Robot",
+	&"Iker": "Kirby",
+	&"Javi": "Rey Bob Omb",
+	&"Israel": "Pandora's actor",
+	&"Samuel": "OZ-05",
+}
+
+
+func fighter_label(id: StringName) -> String:
+	return FIGHTER_NAMES.get(id, String(id))

@@ -79,11 +79,11 @@ transform = Transform3D(-4.371139e-08, 0.17364816, -0.98480767, 0, 0.98480767, 0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=239484208]
 environment = SubResource("Environment_wddc5")
 
-[node name="SpawnLeft" type="Marker3D" parent="."]
-position = Vector3(0, 0.235, -2)
+[node name="SpawnLeft" type="Marker3D" parent="." unique_id=638299199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, -2)
 
-[node name="SpawnRight" type="Marker3D" parent="."]
-position = Vector3(0, 0.235, 2)
+[node name="SpawnRight" type="Marker3D" parent="." unique_id=1110076018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 2)
 
 [node name="Props" type="Node3D" parent="." unique_id=828884451]
 
@@ -93,6 +93,6 @@ transform = Transform3D(0.0067486167, 0, -0.99997723, 0, 1, 0, 0.99997723, 0, 0.
 [node name="saco_boxeo" parent="Props" unique_id=216215223 instance=ExtResource("4_tbgi4")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.090022, 3.2735066, -2.6405396)
 
-[node name="BudapestMount" type="Node3D" parent="."]
+[node name="BudapestMount" type="Node3D" parent="." unique_id=732425311]
 
-[node name="AularioMount" type="Node3D" parent="."]
+[node name="AularioMount" type="Node3D" parent="." unique_id=1297957984]

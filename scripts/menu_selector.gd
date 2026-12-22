@@ -11,11 +11,13 @@ var current_player: int = 0
 var choices: Array[StringName] = [&"", &""]
 
 func _ready() -> void:
+	preload("res://scripts/selector_tools.gd").new().mount(self)
 	player1_button.pressed.connect(_edit_player.bind(0))
 	player2_button.pressed.connect(_edit_player.bind(1))
 	var first_slot: Button = %Sergio
 	first_slot.button_group.pressed.connect(_on_fighter_selected)
 	for slot: Button in roster.get_children():
+		slot.text = Global.fighter_label(slot.name)
 		slot.mouse_entered.connect(_preview_slot.bind(slot))
 		slot.focus_entered.connect(_preview_slot.bind(slot))
 		slot.mouse_exited.connect(_restore_previews)
@@ -77,7 +79,7 @@ func _update_menu() -> void:
 
 
 func _player_label(player: int) -> String:
-	var fighter := "Sin elegir" if choices[player] == &"" else String(choices[player])
+	var fighter := "Sin elegir" if choices[player] == &"" else Global.fighter_label(choices[player])
 	return "Jugador %d\n%s" % [player + 1, fighter]
 
 

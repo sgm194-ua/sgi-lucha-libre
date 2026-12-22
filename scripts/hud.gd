@@ -26,6 +26,8 @@ func _ready() -> void:
 
 
 func set_fighter_names(player1_name: String, player2_name: String) -> void:
+	player1_name = Global.fighter_label(player1_name)
+	player2_name = Global.fighter_label(player2_name)
 	fighter_names[0] = player1_name
 	fighter_names[1] = player2_name
 	player_name_p1.text = "P1   %s" % player1_name
@@ -48,7 +50,7 @@ func update_health(player_id: int, current: int, maximum: int) -> void:
 
 
 func show_game_over(winner_id: int) -> void:
-	winner_label.text = "%s ganador" % fighter_names[winner_id - 1] if winner_id in [1, 2] else "Fin del combate"
+	winner_label.text = "Gana P%d · %s" % [winner_id, fighter_names[winner_id - 1]] if winner_id in [1, 2] else "Fin del combate"
 	game_over_panel.show()
 	get_tree().paused = true
 	restart_button.grab_focus()
