@@ -270,7 +270,7 @@ func _handle_movement() -> int:
 	else:
 		velocity.z = move_toward(velocity.z, 0.0, speed * 10.0 * get_physics_process_delta_time())
 	
-	return float(signf(dir))
+	return int(signf(dir))
 
 func _handle_actions() -> void:
 	var on_floor := is_on_floor()
