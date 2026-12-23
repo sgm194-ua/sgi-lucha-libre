@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://cb4qn2653387r"]
+
+[ext_resource type="Script" uid="uid://dunuhfuqvcdti" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://dreyycygce81n" path="res://assets/ui/bar_shape_p1.png" id="2_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://cpiu4aif6hctw" path="res://assets/ui/bar_frame_p1.png" id="3_047uy"]
+[ext_resource type="Texture2D" uid="uid://de5kygi4d3oye" path="res://assets/ui/bar_shape_p2.png" id="4_5pdws"]
+[ext_resource type="Texture2D" uid="uid://waca0s377hmd" path="res://assets/ui/Guante_p1.png" id="4_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://70gqh4usyl6a" path="res://assets/ui/bar_frame_p2.png" id="5_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://c4gikxsett1xk" path="res://assets/ui/Guante_p2.png" id="7_0i1j5"]
+
+[ext_resource type="Theme" path="res://assets/ui/selector_theme.tres" id="8_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_KO"]
+bg_color = Color(0.055, 0.065, 0.09, 0.98)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74, 0.56, 0.32, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+
+
+[node name="HUD" type="CanvasLayer" unique_id=174125451]
+process_mode = 3
+script = ExtResource("1_ahhtf")
+
+[node name="UI" type="Control" parent="." unique_id=1529074849]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+theme = ExtResource("8_theme")
+
+[node name="HealthBarP1" type="TextureProgressBar" parent="UI" unique_id=131832017]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 460.0
+offset_bottom = 110.0
+value = 100.0
+texture_under = ExtResource("2_uo2fv")
+texture_over = ExtResource("3_047uy")
+texture_progress = ExtResource("2_uo2fv")
+tint_under = Color(0.1882353, 0.2, 0.21176471, 1)
+
+[node name="GuanteP1" type="Sprite2D" parent="UI/HealthBarP1" unique_id=704662935]
+position = Vector2(-18, 28)
+rotation = 0.10471976
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("4_hd3ao")
+
+[node name="PlayerNameP1" type="Label" parent="UI/HealthBarP1" unique_id=1329195816]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 58.0
+offset_top = -1.0
+offset_right = 342.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.95, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.19, 0.025, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 27
+text = "Jugador 1"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+
+[node name="HealthBarP2" type="TextureProgressBar" parent="UI" unique_id=988105339]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 40.0
+offset_right = -60.0
+offset_bottom = 110.0
+grow_horizontal = 0
+value = 100.0
+fill_mode = 1
+texture_under = ExtResource("4_5pdws")
+texture_over = ExtResource("5_hd3ao")
+texture_progress = ExtResource("4_5pdws")
+tint_under = Color(0.1882353, 0.2, 0.21176471, 1)
+
+[node name="PlayerNameP2" type="Label" parent="UI/HealthBarP2" unique_id=861092501]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 58.0
+offset_top = -1.0
+offset_right = 342.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.95, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.19, 0.025, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 27
+text = "Jugador 2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+
+[node name="GuanteP2" type="Sprite2D" parent="UI/HealthBarP2" unique_id=300547084]
+position = Vector2(417, 27)
+rotation = -0.10471976
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("7_0i1j5")
+
+[node name="GameOverPanel" type="Control" parent="UI" unique_id=1782973637]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkOverlay" type="ColorRect" parent="UI/GameOverPanel" unique_id=672794430]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.018, 0.021, 0.035, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/GameOverPanel" unique_id=2129960665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/GameOverPanel/CenterContainer" unique_id=1059578857]
+custom_minimum_size = Vector2(462, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_KO")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/GameOverPanel/CenterContainer/PanelContainer" unique_id=1097248326]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=795484550]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="KOLabel" type="Label" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=818595925]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 84
+text = "K.O."
+horizontal_alignment = 1
+
+[node name="WinnerLabel" type="Label" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1735431721]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.8, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Actions" unique_id=2026416514]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(188, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Reiniciar"
+
+[node name="SelectorButton" type="Button" parent="UI/GameOverPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(214, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Volver al Selector"

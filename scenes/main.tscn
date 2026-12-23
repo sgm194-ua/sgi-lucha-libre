@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://blvo7yxw5bq1b"]
+
+[ext_resource type="PackedScene" uid="uid://cb4qn2653387r" path="res://scenes/hud.tscn" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://bcx5a44lxgsmw" path="res://scripts/main.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://5ho7vd1bulxt" path="res://assets/escenario/campana.glb" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bdy51wreg7nle" path="res://assets/escenario/saco_boxeo.glb" id="4_tbgi4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wddc5"]
+size = Vector3(16, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40n1s"]
+albedo_color = Color(0.31, 0.31, 0.29, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxalo"]
+size = Vector3(16, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wddc5"]
+size = Vector3(1, 6, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40n1s"]
+size = Vector3(18, 6, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oxalo"]
+
+[sub_resource type="Sky" id="Sky_40n1s"]
+sky_material = SubResource("ProceduralSkyMaterial_oxalo")
+
+[sub_resource type="Environment" id="Environment_wddc5"]
+background_mode = 2
+sky = SubResource("Sky_40n1s")
+
+[node name="Main" type="Node3D" unique_id=21598604]
+script = ExtResource("1_tefeu")
+
+[node name="HUD" parent="." unique_id=174125451 instance=ExtResource("1_tbgi4")]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=985726690]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1220784933]
+mesh = SubResource("BoxMesh_wddc5")
+surface_material_override/0 = SubResource("StandardMaterial3D_40n1s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=958117171]
+shape = SubResource("BoxShape3D_oxalo")
+
+[node name="Walls" type="Node3D" parent="." unique_id=408150583]
+
+[node name="WallLeft" type="StaticBody3D" parent="Walls" unique_id=2000579849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallLeft" unique_id=1051885968]
+shape = SubResource("BoxShape3D_wddc5")
+
+[node name="WallRight" type="StaticBody3D" parent="Walls" unique_id=57860179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallRight" unique_id=249995169]
+shape = SubResource("BoxShape3D_wddc5")
+
+[node name="WallBack" type="StaticBody3D" parent="Walls" unique_id=1348167543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallBack" unique_id=1389634903]
+shape = SubResource("BoxShape3D_40n1s")
+
+[node name="WallFront" type="StaticBody3D" parent="Walls" unique_id=1149098906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallFront" unique_id=1033367443]
+shape = SubResource("BoxShape3D_40n1s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=934188866]
+transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76604444, -0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1752101442]
+transform = Transform3D(-4.371139e-08, 0.17364816, -0.98480767, 0, 0.98480767, 0.17364816, 1, 7.590402e-09, -4.3047308e-08, -6.5, 2, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=239484208]
+environment = SubResource("Environment_wddc5")
+
+[node name="SpawnLeft" type="Marker3D" parent="." unique_id=638299199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, -2)
+
+[node name="SpawnRight" type="Marker3D" parent="." unique_id=1110076018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 2)
+
+[node name="Props" type="Node3D" parent="." unique_id=828884451]
+
+[node name="campana" parent="Props" unique_id=148900536 instance=ExtResource("3_jyhfs")]
+transform = Transform3D(0.0067486167, 0, -0.99997723, 0, 1, 0, 0.99997723, 0, 0.0067486167, 6.3089046, 2.0733657, 3.219338)
+
+[node name="saco_boxeo" parent="Props" unique_id=216215223 instance=ExtResource("4_tbgi4")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.090022, 3.2735066, -2.6405396)
+
+[node name="BudapestMount" type="Node3D" parent="." unique_id=732425311]
+
+[node name="AularioMount" type="Node3D" parent="." unique_id=1297957984]

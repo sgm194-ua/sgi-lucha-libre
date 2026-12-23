@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/mapa_buda.tscn" id="1_city"]
+[ext_resource type="PackedScene" path="res://assets/boats/GLB/Fisher_Boat.glb" id="2_fisher"]
+[ext_resource type="PackedScene" path="res://assets/boats/GLB/Speed_Boat.glb" id="3_speed"]
+[ext_resource type="ConcavePolygonShape3D" path="res://assets/boats/Fisher_Boat_collision.res" id="4_fisher_collision"]
+[ext_resource type="ConcavePolygonShape3D" path="res://assets/boats/Speed_Boat_collision.res" id="5_speed_collision"]
+
+[ext_resource type="Script" path="res://scripts/boat_recovery.gd" id="6_recovery"]
+
+[ext_resource type="Texture2D" path="res://assets/skyboxes/budapest_sunset.png" id="7_sunset"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_sunset"]
+panorama = ExtResource("7_sunset")
+
+[sub_resource type="Sky" id="Sky_sunset"]
+sky_material = SubResource("PanoramaSkyMaterial_sunset")
+
+[sub_resource type="Environment" id="Environment_sunset"]
+background_mode = 2
+sky = SubResource("Sky_sunset")
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.79, 0.87, 1)
+ambient_light_energy = 0.38
+
+[sub_resource type="BoxShape3D" id="Shape_water_reset"]
+size = Vector3(12, 4, 70)
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape_speed_chair"]
+points = PackedVector3Array(0.1408, 0.440319, -2.597865, 0.927666, 0.440319, -2.597865, 0.927666, 0.9152, -2.597865, 0.40256, 1.0552, -2.597865, 0.1408, 1.0552, -2.597865, 0.1408, 0.440319, -1.597245, 0.927666, 0.440319, -1.597245, 0.927666, 0.9152, -1.597245, 0.40256, 1.0552, -1.597245, 0.1408, 1.0552, -1.597245)
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape_speed_rear_seat"]
+points = PackedVector3Array(-1.131781, 0.491128, -3.786321, -1.131781, 0.491128, -2.9888, -1.131781, 0.96128, -2.9888, -1.131781, 0.99067, -3.07584, -1.131781, 0.99067, -3.786321, 1.131781, 0.491128, -3.786321, 1.131781, 0.491128, -2.9888, 1.131781, 0.96128, -2.9888, 1.131781, 0.99067, -3.07584, 1.131781, 0.99067, -3.786321)
+
+[sub_resource type="BoxShape3D" id="Shape_speed_side_seat"]
+size = Vector3(0.406, 0.486, 1.24032)
+
+[node name="ArenaBudapest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sunset")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.4, -1.29, 0)
+light_color = Color(1, 0.76, 0.53, 1)
+light_energy = 0.98
+shadow_enabled = true
+
+[node name="City" parent="." instance=ExtResource("1_city")]
+position = Vector3(-5.4, -0.48, -0.7)
+scale = Vector3(0.16, 0.16, 0.16)
+
+[node name="BoatCombat" type="Node3D" parent="."]
+position = Vector3(0, -0.3848, 0)
+scale = Vector3(0.74, 0.74, 0.74)
+
+[node name="Fisher_Boat" type="StaticBody3D" parent="BoatCombat"]
+position = Vector3(0, -0.24, -4.25)
+
+[node name="Model" parent="BoatCombat/Fisher_Boat" instance=ExtResource("2_fisher")]
+scale = Vector3(1.28, 1.28, 1.28)
+
+[node name="HullCollision" type="CollisionShape3D" parent="BoatCombat/Fisher_Boat"]
+shape = ExtResource("4_fisher_collision")
+
+[node name="Speed_Boat" type="StaticBody3D" parent="BoatCombat"]
+position = Vector3(0, -0.24, 4.38)
+
+[node name="Model" parent="BoatCombat/Speed_Boat" instance=ExtResource("3_speed")]
+scale = Vector3(1.28, 1.28, 1.28)
+
+[node name="HullCollision" type="CollisionShape3D" parent="BoatCombat/Speed_Boat"]
+shape = ExtResource("5_speed_collision")
+
+[node name="ChairCollision" type="CollisionShape3D" parent="BoatCombat/Speed_Boat"]
+shape = SubResource("Shape_speed_chair")
+
+[node name="RearSeatCollision" type="CollisionShape3D" parent="BoatCombat/Speed_Boat"]
+shape = SubResource("Shape_speed_rear_seat")
+
+[node name="SideSeatCollision" type="CollisionShape3D" parent="BoatCombat/Speed_Boat"]
+position = Vector3(-0.9288, 0.7341, -2.36864)
+shape = SubResource("Shape_speed_side_seat")
+
+[node name="SpawnLeft" type="Marker3D" parent="BoatCombat"]
+position = Vector3(0, 0.37, -5.95)
+
+[node name="SpawnRight" type="Marker3D" parent="BoatCombat"]
+position = Vector3(0, 0.92, 3.4)
+
+[node name="WaterReset" type="Area3D" parent="BoatCombat"]
+position = Vector3(0, -2.13, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_recovery")
+
+[node name="ResetCollision" type="CollisionShape3D" parent="BoatCombat/WaterReset"]
+shape = SubResource("Shape_water_reset")
+
+[node name="CameraPosition" type="Marker3D" parent="."]
+position = Vector3(-9.5, 3.4, 0.35)
+
+[node name="CameraTarget" type="Marker3D" parent="."]
+position = Vector3(0, 2.38, 0.35)

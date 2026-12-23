@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/base_fighter.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://assets/samuel/samuel_personaje.glb" id="2_samuel"]
+[ext_resource type="PackedScene" path="res://assets/samuel/samuel_guitarra.glb" id="3_guitar"]
+
+[node name="FighterSamuel" instance=ExtResource("1_base")]
+reverse_walk_when_retreating = true
+attack_sound_on_impact = true
+attack1_startup = 0.19
+attack1_active = 0.14
+attack1_recovery = 0.17
+attack2_startup = 0.55
+attack2_active = 0.3
+attack2_recovery = 0.65
+
+[node name="samuel_personaje" parent="Model" index="0" instance=ExtResource("2_samuel")]
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(0.226, 0.226, 0.226)
+
+[node name="LeftHandAttachment" type="BoneAttachment3D" parent="Model/samuel_personaje/Armature/Skeleton3D" index="0"]
+bone_name = "Mano.L"
+
+[node name="GuitarGrip" type="Node3D" parent="Model/samuel_personaje/Armature/Skeleton3D/LeftHandAttachment"]
+transform = Transform3D(0.166927, -0.956582, -0.238926, 0.972219, 0.119364, 0.20135, -0.164089, -0.265899, 0.949933, -0.001083, 0.23483, 0.007975)
+
+[node name="Guitar" parent="Model/samuel_personaje/Armature/Skeleton3D/LeftHandAttachment/GuitarGrip" instance=ExtResource("3_guitar")]
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="SfxAttack1" parent="." index="3"]
+volume_db = -9.0
+
+[node name="SfxAttack2" parent="." index="4"]
+volume_db = -9.0
+
+[node name="SfxDeath" parent="." index="5"]
+volume_db = -5.0
+
+[node name="SfxWalk" parent="." index="6"]
+volume_db = -14.0
+
+[node name="SfxJump" parent="." index="7"]
+volume_db = -6.0
+
+[node name="SfxLand" parent="." index="8"]
+volume_db = -7.0
+
+[editable path="Model/samuel_personaje"]

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bmogxgk6uwl82"]
+
+[ext_resource type="PackedScene" uid="uid://c4iijijaq23mu" path="res://scenes/base_fighter.tscn" id="1_8n3h0"]
+[ext_resource type="PackedScene" uid="uid://bju86wpylp1s5" path="res://assets/javier/ReyBobOmb.glb" id="2_aa6hn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aa6hn"]
+
+[node name="BaseFighter" unique_id=295048672 instance=ExtResource("1_8n3h0")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1759462677]
+shape = SubResource("CapsuleShape3D_aa6hn")
+
+[node name="Rey Bob-omb" parent="Model" parent_id_path=PackedInt32Array(1876086812) index="0" unique_id=549493118 instance=ExtResource("2_aa6hn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Cape" parent="Model/Rey Bob-omb/Armature" parent_id_path=PackedInt32Array(549493118, 1385895415) index="0" unique_id=1949382700]
+blend_shapes/Attack_000 = 1.0
+
+[node name="Skeleton3D" parent="Model/Rey Bob-omb/Armature" parent_id_path=PackedInt32Array(549493118, 1385895415) index="1" unique_id=284988739]
+bones/0/position = Vector3(0, 0.8606601, 0)
+bones/0/rotation = Quaternion(0.09272383, 0, 0, 0.9956919)
+bones/1/rotation = Quaternion(-0.0014347956, -0.24185759, 0.0020418535, 0.9703086)
+bones/2/rotation = Quaternion(-0.011054428, 0.17988592, -0.0068489555, 0.9836015)
+bones/4/rotation = Quaternion(-0.19000548, 0.04487731, -0.17830084, 0.96441317)
+bones/5/rotation = Quaternion(0.16817799, -0.07416252, -0.45866364, 0.8693927)
+bones/8/rotation = Quaternion(0.34880593, -0.8234213, -0.269066, 0.35765243)
+bones/9/rotation = Quaternion(0.06365973, -4.4703476e-08, 0.9626487, 0.26316333)
+bones/10/rotation = Quaternion(-0.14121738, 3.1340136e-08, 0.00933867, 0.98993456)
+bones/11/rotation = Quaternion(0.999962, 2.1978375e-09, 2.2397455e-08, 0.008729835)
+bones/12/rotation = Quaternion(0.16123018, 0.0013439414, -0.0003337166, 0.9869159)
+bones/13/rotation = Quaternion(0.15462013, 0.0025917497, -0.0009740224, 0.9879701)
+bones/14/rotation = Quaternion(0.6570793, 0.2612408, 0.6570794, -0.2612409)
+bones/15/rotation = Quaternion(-0.33393282, -0.2082311, -0.48923397, 0.778318)
+bones/16/rotation = Quaternion(-1.4816354e-08, -1.5857592e-07, 0.5867342, 0.8097796)
+bones/17/rotation = Quaternion(0.0138965305, 0.022076542, -0.92866576, 0.3699993)
+bones/19/rotation = Quaternion(-0.3518516, 0.11266321, 0.28341976, 0.88497496)
+bones/20/rotation = Quaternion(-6.1521037e-09, 1.6714425e-07, -0.4618161, 0.8869757)
+bones/21/rotation = Quaternion(1.1901513e-05, 1.2740261e-05, 0.9276649, 0.37341404)
+
+[node name="head" parent="Model/Rey Bob-omb/Armature/Skeleton3D" index="0" unique_id=1794221624]
+transform = Transform3D(0.9918516, 0.016481198, -0.1263279, -0.0368818, 0.9862813, -0.16090015, 0.12194297, 0.16424824, 0.9788526, -0.0010557662, 1.3749075, 0.095376745)
+
+[node name="hand_L" parent="Model/Rey Bob-omb/Armature/Skeleton3D" index="1" unique_id=1952000726]
+transform = Transform3D(-0.9751637, -0.035513625, -0.21861997, 0.052872244, -0.99585044, -0.07406772, -0.21508232, -0.08378697, 0.97299516, 0.53753537, 0.70018935, 0.15232705)
+
+[node name="hand_R" parent="Model/Rey Bob-omb/Armature/Skeleton3D" index="2" unique_id=1664762345]
+transform = Transform3D(-0.8433646, 0.2229521, 0.48890516, -0.04470696, 0.87759066, -0.47732145, -0.5354784, -0.42441326, -0.73016167, -0.39592233, 1.3501775, -0.17126733)
+
+[node name="torso" parent="Model/Rey Bob-omb/Armature/Skeleton3D" index="3" unique_id=1057130244]
+transform = Transform3D(0.8830015, -0.0032684233, -0.4693588, -0.08208793, 0.9834888, -0.16128008, 0.46213627, 0.18093923, 0.86815387, 0, 1.0572209, 0.036929745)
+
+[node name="foot_L" parent="Model/Rey Bob-omb/Armature/Skeleton3D" index="4" unique_id=1561762929]
+transform = Transform3D(4.172325e-07, 3.7252903e-08, 1, 0.88042164, 0.47419107, -3.3527613e-07, -0.47419098, 0.88042176, 1.2572855e-07, 0.08506349, 0.14221704, 0.11588879)
+
+[node name="foot_R" parent="Model/Rey Bob-omb/Armature/Skeleton3D" index="5" unique_id=709834705]
+transform = Transform3D(6.972414e-07, 6.2180334e-08, -1, -0.9611973, 0.27585962, -5.8615706e-07, 0.27585956, 0.9611974, 2.8824797e-07, -0.115065075, 0.071831256, -0.092862904)
+
+[editable path="Model/Rey Bob-omb"]
